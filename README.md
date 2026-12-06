@@ -69,7 +69,7 @@ src/
 │  ├─ ui/                Small reusable pieces: action link, animated text, responsive image
 │  └─ interactions/      Page-wide behavior: press and drag toys, idle motion, first-interaction wake up
 ├─ content/              Typed data: profile, projects, navigation
-├─ hooks/                React hooks: active section, reveal on scroll, theme
+├─ hooks/                React hooks: active section, reveal on scroll, theme, hydration
 ├─ i18n/                 Locales, Indonesian and English dictionaries, page metadata
 ├─ lib/                  Helpers: CSS utilities, fonts, theme storage, page wake up
 └─ styles/               Global CSS: design tokens, themes, base reset, toy and sheet effects
@@ -84,6 +84,8 @@ scripts/                 Design rule checker used by `npm run check:design`
 - **Every visual value is a token.** Colors, font sizes, spacing, and timings are defined once in `src/styles/tokens.css`. The design checker blocks raw values elsewhere, which keeps the look consistent.
 - **Server first, client where needed.** Sections render as static HTML. Only parts that react to the user (navigation, project picker, contact scene, theme switch) are client components.
 - **Motion is progressive.** Intro animations are plain CSS so they play before JavaScript loads. Interactive motion uses the Web Animations API and is skipped when reduced motion is preferred.
+- **Works without JavaScript.** Content is visible in the static HTML, and only blocks below the fold are hidden for their reveal once the app is running. Controls that need JavaScript (theme switch, copy email, project dots) render after hydration, so a slow or failed bundle never leaves dead buttons or a frozen page.
+- **Three layouts.** Phones get a single column, tablets (600 to 1023 px) keep that column with wider edges, a centred dock, and roomier sections, and desktops (1024 px and up) switch to a 12 column grid.
 
 ## Deployment
 
