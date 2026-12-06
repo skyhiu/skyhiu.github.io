@@ -3,7 +3,7 @@ import { Sofia_Sans, Sofia_Sans_Extra_Condensed } from "next/font/google";
 export const displayFont = Sofia_Sans_Extra_Condensed({
   weight: "900",
   subsets: ["latin"],
-  display: "block",
+  display: "swap",
   variable: "--font-display-face",
 });
 

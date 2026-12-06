@@ -5,6 +5,9 @@ import styles from "./ThemeSwitch.module.css";
 
 export function ThemeSwitch({ label }: { label: string }) {
   const { theme, toggleTheme } = useTheme();
+  if (theme === null) {
+    return null;
+  }
   return (
     <button
       type="button"

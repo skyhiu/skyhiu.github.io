@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
+import { useHasHydrated } from "@/hooks/useHasHydrated";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { prefersReducedMotion, readDuration } from "@/lib/css";
 import styles from "./ContactScene.module.css";
@@ -57,6 +58,7 @@ const sprites: readonly ReactionSprite[] = [
 const wholeLine = Number.POSITIVE_INFINITY;
 
 export function ContactScene({ copy, email, githubUrl }: ContactSceneProps) {
+  const canCopy = useHasHydrated();
   const [spoken, setSpoken] = useState<LineKey>("start");
   const [hasCopied, setHasCopied] = useState(false);
   const [hasBeenSeen, setHasBeenSeen] = useState(false);
@@ -184,16 +186,18 @@ export function ContactScene({ copy, email, githubUrl }: ContactSceneProps) {
         >
           {copy.sendEmail}
         </a>
-        <button
-          type="button"
-          className={styles.choice}
-          data-toy="press"
-          data-jelly=""
-          onClick={copyEmail}
-          {...choiceEvents("copy")}
-        >
-          {copy.copyEmail}
-        </button>
+        {canCopy && (
+          <button
+            type="button"
+            className={styles.choice}
+            data-toy="press"
+            data-jelly=""
+            onClick={copyEmail}
+            {...choiceEvents("copy")}
+          >
+            {copy.copyEmail}
+          </button>
+        )}
         <a
           href={githubUrl}
           className={styles.choice}

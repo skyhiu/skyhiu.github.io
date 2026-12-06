@@ -169,7 +169,7 @@
     translate: none;
   }
 
-  .slot[aria-current] .label {
+  .strip[data-plate="placed"] .slot[aria-current] .label {
     color: var(--plate-text);
   }
 }
