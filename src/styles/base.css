@@ -71,6 +71,10 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
 :focus-visible {
   outline: var(--focus-ring-width) solid var(--focus-ring);
   outline-offset: var(--focus-ring-offset);

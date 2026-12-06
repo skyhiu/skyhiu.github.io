@@ -442,6 +442,10 @@
     color: var(--line-ink);
   }
 
+  :global(:root[data-theme="dark"]) .ticket:focus-visible {
+    outline-color: var(--uniform-white);
+  }
+
   .dots {
     grid-area: 2 / 1 / 3 / 7;
     align-self: start;

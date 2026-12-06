@@ -141,7 +141,7 @@ export function HeroSection({ locale, dictionary }: LocalizedContentProps) {
         <p className={styles.greeting}>
           <HopText words={greetingWords} wordClassName={styles.greetingWord} playsIntro />
         </p>
-        <h1 className={styles.introduction}>
+        <h1 id="home-heading" tabIndex={-1} className={styles.introduction}>
           <span
             className={styles.line}
             style={inkOffsetVariables(copy.introLead)}

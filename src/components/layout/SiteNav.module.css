@@ -101,6 +101,17 @@
   translate: -50% 0;
 }
 
+.slot:first-of-type[data-toy-state="hold"] .label {
+  left: 0;
+  translate: none;
+}
+
+.slot:last-of-type[data-toy-state="hold"] .label {
+  right: 0;
+  left: auto;
+  translate: none;
+}
+
 @keyframes rise {
   from {
     opacity: 0;

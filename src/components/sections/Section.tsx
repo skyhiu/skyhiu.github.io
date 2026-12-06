@@ -39,7 +39,12 @@ export function Section({
       data-idle-stage={isIdleStage ? "" : undefined}
       className={classNames(styles.section, className)}
     >
-      <h2 ref={headingRef} id={headingId} className={classNames(styles.heading, headingClassName)}>
+      <h2
+        ref={headingRef}
+        id={headingId}
+        tabIndex={-1}
+        className={classNames(styles.heading, headingClassName)}
+      >
         <HopText words={[{ text: heading }]} wordClassName={styles.headingWord} />
         <EmojiSticker name={sticker} className={styles.headingSticker} />
       </h2>

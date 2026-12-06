@@ -33,9 +33,13 @@ function documentTop(element: HTMLElement) {
   return top;
 }
 
+function sectionHeading(id: SectionId) {
+  return document.getElementById(`${id}-heading`);
+}
+
 function landingTop(id: SectionId) {
-  const heading = document.getElementById(`${id}-heading`);
-  if (!heading) {
+  const heading = sectionHeading(id);
+  if (id === "home" || !heading) {
     return 0;
   }
   return documentTop(heading) - parseFloat(getComputedStyle(heading).scrollMarginTop);
@@ -126,6 +130,7 @@ export function SiteNav({ label, links }: SiteNavProps) {
       behavior: prefersReducedMotion() ? "instant" : "smooth",
     });
     history.replaceState(null, "", `#${id}`);
+    sectionHeading(id)?.focus({ preventScroll: true });
   }
 
   function greet(slot: HTMLElement, isCurrent: boolean) {

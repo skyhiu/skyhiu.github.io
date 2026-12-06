@@ -63,7 +63,9 @@ export function ContactScene({ copy, email, githubUrl }: ContactSceneProps) {
   const [hasCopied, setHasCopied] = useState(false);
   const [hasBeenSeen, setHasBeenSeen] = useState(false);
   const [typedCount, setTypedCount] = useState(wholeLine);
+  const [announcement, setAnnouncement] = useState("");
   const sceneRef = useRef<HTMLDivElement>(null);
+  const isTypingSkippedRef = useRef(false);
   const resting: LineKey = hasCopied ? "copied" : "start";
   const line = copy.lines[spoken].replace("{email}", email);
   const reaction = reactionOf[spoken];
@@ -74,12 +76,16 @@ export function ContactScene({ copy, email, githubUrl }: ContactSceneProps) {
     if (!scene) {
       return;
     }
+    let isFirstReport = true;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setHasBeenSeen(true);
           observer.disconnect();
+        } else if (isFirstReport && !prefersReducedMotion()) {
+          setTypedCount(0);
         }
+        isFirstReport = false;
       },
       { threshold: 0.5 },
     );
@@ -94,8 +100,13 @@ export function ContactScene({ copy, email, githubUrl }: ContactSceneProps) {
     }
     const step = readDuration(scene, "--type-step");
     const startedAt = performance.now();
+    isTypingSkippedRef.current = false;
     setTypedCount(0);
     const timer = window.setInterval(() => {
+      if (isTypingSkippedRef.current) {
+        window.clearInterval(timer);
+        return;
+      }
       const count = Math.ceil((performance.now() - startedAt) / step);
       setTypedCount(count);
       if (count >= line.length) {
@@ -118,7 +129,10 @@ export function ContactScene({ copy, email, githubUrl }: ContactSceneProps) {
   };
 
   const copyEmail = () => {
-    const showAddress = () => setSpoken("copy");
+    const showAddress = () => {
+      setSpoken("copy");
+      setAnnouncement(copy.lines.copy.replace("{email}", email));
+    };
     if (!navigator.clipboard) {
       showAddress();
       return;
@@ -126,6 +140,7 @@ export function ContactScene({ copy, email, githubUrl }: ContactSceneProps) {
     navigator.clipboard.writeText(email).then(() => {
       setHasCopied(true);
       setSpoken("copied");
+      setAnnouncement(copy.lines.copied);
     }, showAddress);
   };
 
@@ -159,11 +174,18 @@ export function ContactScene({ copy, email, githubUrl }: ContactSceneProps) {
           </span>
         ))}
       </div>
-      <div className={styles.box} onClick={() => setTypedCount(wholeLine)}>
+      <div
+        className={styles.box}
+        onClick={() => {
+          isTypingSkippedRef.current = true;
+          setTypedCount(wholeLine);
+        }}
+      >
         <p className={styles.speaker}>{copy.speaker}</p>
         <p className={styles.line}>
+          <span className="visually-hidden">{line}</span>
           <span role="status" className="visually-hidden">
-            {line}
+            {announcement}
           </span>
           {Object.values(copy.lines).map((spacer) => (
             <span key={spacer} className={styles.lineSpace} aria-hidden="true">
@@ -213,6 +235,7 @@ export function ContactScene({ copy, email, githubUrl }: ContactSceneProps) {
           {...choiceEvents("github")}
         >
           {copy.github}
+          <span className="visually-hidden">, {copy.newTabNote}</span>
         </a>
       </div>
     </div>

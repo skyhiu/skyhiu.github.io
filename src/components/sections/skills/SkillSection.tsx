@@ -69,21 +69,18 @@ export function SkillSection({ locale, dictionary }: LocalizedContentProps) {
       </div>
       <div className={styles.lessons}>
         {profile.skillGroups.map((group, index) => (
-          <section
+          <div
             key={group.id}
             className={styles.lesson}
             style={cssVariables({ "stagger-index": index })}
-            aria-labelledby={`skill-${group.id}`}
           >
-            <h3 id={`skill-${group.id}`} className={styles.groupName}>
-              {group.name[locale]}
-            </h3>
+            <h3 className={styles.groupName}>{group.name[locale]}</h3>
             <ul className={styles.skillNames}>
               {group.skills.map((skill) => (
                 <li key={skill}>{skill}</li>
               ))}
             </ul>
-          </section>
+          </div>
         ))}
       </div>
     </Section>
