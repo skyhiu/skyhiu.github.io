@@ -171,6 +171,13 @@
   }
 }
 
+@media (min-width: 37.5rem) and (max-width: 63.99rem) and (min-height: 40rem) {
+  .hero {
+    --greeting-size: min(var(--hero-greeting-max-tablet), 100cqi / var(--greeting-line-em));
+    --pair-size: min(var(--hero-pair-max-tablet), 100cqi / var(--pair-em));
+  }
+}
+
 @media (min-width: 64rem) {
   .hero {
     grid-template-columns: repeat(12, minmax(0, 1fr));

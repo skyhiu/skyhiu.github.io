@@ -188,6 +188,12 @@
   left: var(--line);
 }
 
+@media (min-width: 37.5rem) and (max-width: 63.99rem) {
+  .lessons {
+    grid-template-columns: repeat(3, max-content);
+  }
+}
+
 @media (min-width: 64rem) {
   .skills {
     --board-edge: max(var(--wide-margin), (100% - var(--container)) / 2);

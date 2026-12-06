@@ -177,6 +177,10 @@
   .exchange:first-child .question {
     text-align: end;
   }
+
+  .exchange:first-child .answer {
+    margin-inline-start: auto;
+  }
 }
 
 .question {

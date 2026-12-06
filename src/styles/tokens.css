@@ -58,6 +58,8 @@
   --hero-pair-max: 2.25rem;
   --hero-pair-max-short: 1.875rem;
   --hero-pair-max-wide: 4.5rem;
+  --hero-greeting-max-tablet: 5.5rem;
+  --hero-pair-max-tablet: 2.75rem;
   --greeting-cap-room: 0.12;
   --sign-off-max: 4rem;
   --sign-off-max-wide: 7.5rem;
@@ -179,6 +181,7 @@
 
   --strip-inset: 0.5rem;
   --strip-height: 4.5rem;
+  --strip-width-tablet: 30rem;
   --strip-height-wide: 4rem;
   --strip-pad-block: 0.25rem;
   --strip-pad-inline: 0.625rem;
@@ -397,4 +400,10 @@
   --reaction-hop: -0.375rem;
   --type-step: 30ms;
   --next-bob-duration: 900ms;
+}
+
+@media (min-width: 37.5rem) and (max-width: 63.99rem) {
+  :root {
+    --page-edge: 2rem;
+  }
 }

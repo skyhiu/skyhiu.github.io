@@ -183,3 +183,11 @@
 :global(:root[data-theme="dark"]) .slot {
   color: var(--uniform-white);
 }
+
+@media (min-width: 37.5rem) and (max-width: 63.99rem) {
+  .strip {
+    --strip-side: max(var(--strip-inset) * var(--float), (100% - var(--strip-width-tablet)) / 2);
+    right: var(--strip-side);
+    left: var(--strip-side);
+  }
+}
