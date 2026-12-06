@@ -211,17 +211,32 @@
   outline-offset: calc(var(--focus-ring-width) * -2);
 }
 
-.choice:is(:hover, :focus-visible, [data-active]) {
+.choice:is(:focus-visible, [data-active]) {
   color: var(--choice-pour-text);
 }
 
-.choice:is(:hover, :focus-visible, [data-active])::before {
+.choice:is(:focus-visible, [data-active])::before {
   clip-path: inset(0);
 }
 
-.choice:is(:hover, :focus-visible, [data-active])::after {
+.choice:is(:focus-visible, [data-active])::after {
   opacity: 1;
   translate: 0 -50%;
+}
+
+@media (hover: hover) {
+  .choice:hover {
+    color: var(--choice-pour-text);
+  }
+
+  .choice:hover::before {
+    clip-path: inset(0);
+  }
+
+  .choice:hover::after {
+    opacity: 1;
+    translate: 0 -50%;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {

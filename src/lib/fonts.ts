@@ -8,7 +8,7 @@ export const displayFont = Sofia_Sans_Extra_Condensed({
 });
 
 export const textFont = Sofia_Sans({
-  weight: "400",
+  weight: ["400", "700"],
   subsets: ["latin"],
   display: "swap",
   variable: "--font-text-face",
