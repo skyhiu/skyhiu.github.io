@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { EmojiSticker } from "@/components/stickers/EmojiSticker";
 import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
 import { profile } from "@/content/profile";
+import { useHasHydrated } from "@/hooks/useHasHydrated";
 import { projectCategoryNames, type Project } from "@/content/projects";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { Locale } from "@/i18n/locales";
@@ -28,8 +29,8 @@ function hopCard(card: HTMLElement) {
   if (prefersReducedMotion()) {
     return;
   }
-  const tilt = getComputedStyle(card).rotate;
   card.getAnimations().forEach((motion) => motion.cancel());
+  const tilt = getComputedStyle(card).rotate;
   card.animate(
     [
       { translate: "0 0", rotate: tilt, easing: readToken(card, "--ease-settle") },
@@ -46,6 +47,7 @@ function hopCard(card: HTMLElement) {
 }
 
 export function ProjectPicker({ projects, locale, copy }: ProjectPickerProps) {
+  const hasHydrated = useHasHydrated();
   const [activeIndex, setActiveIndex] = useState(0);
   const [hasSwitched, setHasSwitched] = useState(false);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -75,9 +77,14 @@ export function ProjectPicker({ projects, locale, copy }: ProjectPickerProps) {
     if (!track || !slide || track.scrollWidth <= track.clientWidth) {
       return;
     }
+    const targetLeft =
+      slide.offsetLeft - parseFloat(getComputedStyle(track).scrollPaddingInlineStart);
+    if (Math.abs(track.scrollLeft - targetLeft) <= 1) {
+      return;
+    }
     scrollTargetRef.current = index;
     track.scrollTo({
-      left: slide.offsetLeft - parseFloat(getComputedStyle(track).scrollPaddingInlineStart),
+      left: targetLeft,
       behavior: prefersReducedMotion() ? "auto" : "smooth",
     });
   };
@@ -103,8 +110,17 @@ export function ProjectPicker({ projects, locale, copy }: ProjectPickerProps) {
       },
       { root: track, threshold: 0.6 },
     );
+    const releaseScrollTarget = () => {
+      scrollTargetRef.current = null;
+    };
     slideRefs.current.forEach((slide) => slide && observer.observe(slide));
-    return () => observer.disconnect();
+    track.addEventListener("scrollend", releaseScrollTarget);
+    track.addEventListener("pointerdown", releaseScrollTarget);
+    return () => {
+      observer.disconnect();
+      track.removeEventListener("scrollend", releaseScrollTarget);
+      track.removeEventListener("pointerdown", releaseScrollTarget);
+    };
   }, []);
 
   const onTabKey = (event: KeyboardEvent<HTMLButtonElement>) => {
@@ -154,7 +170,7 @@ export function ProjectPicker({ projects, locale, copy }: ProjectPickerProps) {
               className={styles.slide}
               data-tone={project.category}
               data-active={isActive || undefined}
-              inert={!isActive}
+              inert={hasHydrated && !isActive}
             >
               <div className={styles.stage}>
                 <span className={styles.shot}>
@@ -216,32 +232,34 @@ export function ProjectPicker({ projects, locale, copy }: ProjectPickerProps) {
           );
         })}
       </div>
-      <div role="tablist" aria-label={copy.indexLabel} className={styles.dots}>
-        {projects.map((project, index) => {
-          const isActive = index === activeIndex;
-          return (
-            <button
-              key={project.id}
-              ref={(tab) => {
-                tabRefs.current[index] = tab;
-              }}
-              type="button"
-              role="tab"
-              id={`project-tab-${project.id}`}
-              aria-selected={isActive}
-              aria-controls={`project-panel-${project.id}`}
-              tabIndex={isActive ? 0 : -1}
-              className={styles.dot}
-              data-tone={project.category}
-              onClick={() => show(index)}
-              onKeyDown={onTabKey}
-            >
-              <ProjectScreen projectId={project.id} copy={copy.screens} className={styles.mini} />
-              <span className={styles.dotName}>{project.name}</span>
-            </button>
-          );
-        })}
-      </div>
+      {hasHydrated && (
+        <div role="tablist" aria-label={copy.indexLabel} className={styles.dots}>
+          {projects.map((project, index) => {
+            const isActive = index === activeIndex;
+            return (
+              <button
+                key={project.id}
+                ref={(tab) => {
+                  tabRefs.current[index] = tab;
+                }}
+                type="button"
+                role="tab"
+                id={`project-tab-${project.id}`}
+                aria-selected={isActive}
+                aria-controls={`project-panel-${project.id}`}
+                tabIndex={isActive ? 0 : -1}
+                className={styles.dot}
+                data-tone={project.category}
+                onClick={() => show(index)}
+                onKeyDown={onTabKey}
+              >
+                <ProjectScreen projectId={project.id} copy={copy.screens} className={styles.mini} />
+                <span className={styles.dotName}>{project.name}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }
