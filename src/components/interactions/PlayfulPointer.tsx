@@ -214,6 +214,9 @@ export function PlayfulPointer() {
         }, holdDelay),
       };
       active = toy;
+      if (event.pointerType === "touch") {
+        document.addEventListener("touchmove", blockTouchScroll, { passive: false });
+      }
       element.dataset.toyState = "press";
     };
 
@@ -249,7 +252,7 @@ export function PlayfulPointer() {
       if (toy.pointerType !== "mouse" && !toy.isHeld && distance > touchScrollDistance) {
         window.clearTimeout(toy.holdTimer);
         delete toy.element.dataset.toyState;
-        active = null;
+        releaseActive();
         return;
       }
       const mayStartDrag = toy.pointerType === "mouse" ? distance > mouseDragDistance : toy.isHeld;
@@ -265,7 +268,7 @@ export function PlayfulPointer() {
       if (!toy || toy.pointerId !== event.pointerId) {
         return;
       }
-      active = null;
+      releaseActive();
       window.clearTimeout(toy.holdTimer);
       if (toy.dragOffset) {
         finishDrag(toy);
@@ -303,6 +306,11 @@ export function PlayfulPointer() {
       hoveredReaction = null;
     };
 
+    const releaseActive = () => {
+      active = null;
+      document.removeEventListener("touchmove", blockTouchScroll);
+    };
+
     const blockTouchScroll = (event: TouchEvent) => {
       const holdsLooseSticker =
         active?.isHeld &&
@@ -329,7 +337,6 @@ export function PlayfulPointer() {
     document.addEventListener("pointerout", onPointerOut);
     document.addEventListener("pointerover", enterReaction);
     document.addEventListener("focusin", focusReaction);
-    document.addEventListener("touchmove", blockTouchScroll, { passive: false });
     document.addEventListener("dragstart", blockNativeDrag);
     document.addEventListener("contextmenu", blockTouchMenu);
     return () => {

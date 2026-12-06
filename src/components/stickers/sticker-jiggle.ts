@@ -5,6 +5,9 @@ import styles from "./StickerIcon.module.css";
 const jiggleId = "sticker-jiggle";
 
 export function jiggleSticker(icon: SVGSVGElement) {
+  if (icon.getAnimations({ subtree: true }).some((animation) => animation.id === jiggleId)) {
+    return;
+  }
   const timing = { duration: readDuration(icon, "--toy-hover-duration"), id: jiggleId };
   icon.querySelector(`.${styles.peel}`)?.animate(jellyKeyframes(icon, "scale"), timing);
   icon
