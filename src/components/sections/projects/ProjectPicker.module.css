@@ -35,7 +35,7 @@
   z-index: 3;
   right: 0;
   bottom: calc(100% - var(--line));
-  width: var(--project-card-share);
+  width: min(var(--project-card-share), var(--project-card-max));
   overflow: hidden;
   border-radius: var(--corner);
   box-shadow:
@@ -188,11 +188,12 @@
 
 .ticket {
   display: inline-flex;
-  flex: 1 0 auto;
+  flex: 1 1 0;
   align-items: center;
   justify-content: center;
+  min-width: 0;
   min-height: var(--cta-height);
-  padding-inline: var(--line);
+  padding-inline: var(--half-line);
   border-radius: var(--corner-small);
   background: var(--scarf-red);
   color: var(--uniform-white);
@@ -277,7 +278,7 @@
 
   .card {
     bottom: 100%;
-    width: var(--project-card-share-short);
+    width: min(var(--project-card-share-short), var(--project-card-max));
   }
 }
 

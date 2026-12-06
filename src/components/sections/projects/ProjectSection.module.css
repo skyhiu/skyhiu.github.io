@@ -17,7 +17,7 @@
   .projects[data-sheet] {
     grid-template-rows: auto minmax(0, 1fr);
     align-content: stretch;
-    height: calc(100svh - var(--strip-reserve) + var(--sheet-corner));
+    height: max(100svh - var(--strip-reserve) + var(--sheet-corner), var(--project-sheet-min));
     padding-top: calc(var(--double-line) + var(--seam-rise));
     padding-bottom: calc(var(--line) + var(--sheet-corner));
   }

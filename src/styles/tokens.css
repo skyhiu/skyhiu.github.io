@@ -358,6 +358,8 @@
   --project-card-share: 34%;
   --project-card-share-short: 28%;
   --project-card-share-wide: 40%;
+  --project-card-max: 8rem;
+  --project-sheet-min: 36rem;
   --project-card-tilt: 6deg;
   --project-card-tilt-wide: 4deg;
   --project-card-hop: -0.75rem;
