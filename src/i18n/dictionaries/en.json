@@ -2,7 +2,8 @@
   "metadata": {
     "title": "Muhammad Riva Alghifari — Software Engineer",
     "description": "Portfolio of Muhammad Riva Alghifari, a software engineer getting deeper into fullstack. Web apps, small games, and a few tools.",
-    "openGraphLocale": "en_US"
+    "openGraphLocale": "en_US",
+    "imageAlt": "Muhammad Riva Alghifari, software engineer, with Konata pointing out of a window"
   },
   "navigation": {
     "label": "Main navigation",

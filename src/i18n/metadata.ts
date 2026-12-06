@@ -5,8 +5,10 @@ import { localePaths, otherLocale, type Locale } from "./locales";
 
 export const siteUrl = "https://skyhiu.github.io";
 
+const shareImage = { url: "/og-image.png", width: 1200, height: 630 };
+
 export function metadataFor(locale: Locale): Metadata {
-  const { title, description, openGraphLocale } = dictionaries[locale].metadata;
+  const { title, description, openGraphLocale, imageAlt } = dictionaries[locale].metadata;
   return {
     metadataBase: new URL(siteUrl),
     title,
@@ -23,6 +25,10 @@ export function metadataFor(locale: Locale): Metadata {
       description,
       locale: openGraphLocale,
       alternateLocale: dictionaries[otherLocale[locale]].metadata.openGraphLocale,
+      images: [{ ...shareImage, alt: imageAlt }],
+    },
+    twitter: {
+      card: "summary_large_image",
     },
   };
 }

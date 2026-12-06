@@ -60,7 +60,7 @@ To preview the production build, serve the `out/` folder with any static server,
 
 ```
 src/
-├─ app/                  Routes: (id) for "/", (en)/en for "/en/", plus robots.txt and sitemap.xml
+├─ app/                  Routes: (id) for "/", (en)/en for "/en/", plus robots.txt, sitemap.xml, and icons
 ├─ components/
 │  ├─ HomePage.tsx       Puts the nav, every section, and the footer together
 │  ├─ layout/            Page shell: <html> document, navigation, footer, theme and language switches
@@ -74,6 +74,7 @@ src/
 ├─ lib/                  Helpers: CSS utilities, fonts, theme storage, page wake up
 └─ styles/               Global CSS: design tokens, themes, base reset, toy and sheet effects
 public/images/           Illustrations in AVIF and WebP at two widths each
+public/og-image.png      Link preview image shown when the site is shared
 scripts/                 Design rule checker used by `npm run check:design`
 ```
 
