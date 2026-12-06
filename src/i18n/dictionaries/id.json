@@ -1,0 +1,69 @@
+{
+  "metadata": {
+    "title": "Muhammad Riva Alghifari — Software Engineer",
+    "description": "Portfolio Muhammad Riva Alghifari, software engineer yang sedang mendalami fullstack. Berisi web app, game kecil, dan beberapa tools.",
+    "openGraphLocale": "id_ID"
+  },
+  "navigation": {
+    "label": "Menu utama",
+    "home": "Home",
+    "about": "Tentang",
+    "skills": "Skill",
+    "projects": "Proyek",
+    "contact": "Kontak"
+  },
+  "hero": {
+    "greeting": ["Selamat", "Datang!"],
+    "introLead": "Saya",
+    "titleLead": "Seorang",
+    "titleKey": "Software Engineer",
+    "cta": "Lihat Karya",
+    "photoAlt": "Ilustrasi Konata tersenyum dan menunjuk ke atas, muncul dari jendela"
+  },
+  "about": {
+    "heading": "Tentang",
+    "roleHeading": "Peran dan minat saya",
+    "educationHeading": "Riwayat pendidikan"
+  },
+  "skills": {
+    "heading": "Skill"
+  },
+  "projects": {
+    "heading": "Proyek",
+    "indexLabel": "Pilih proyek",
+    "stackLabel": "Stack",
+    "demoLabel": "Buka demo",
+    "repoLabel": "Repo",
+    "newTabNote": "buka di tab baru",
+    "screens": {
+      "copy": "Salin",
+      "clicks": "klik minggu ini",
+      "today": "Hari ini",
+      "habits": ["Baca 10 halaman", "Push commit", "Tidur jam 11"],
+      "streak": "Streak 12 hari",
+      "columns": ["Lamar", "Interview", "Offer"]
+    }
+  },
+  "contact": {
+    "heading": "Kontak",
+    "sendEmail": "Kirim email",
+    "copyEmail": "Salin email",
+    "github": "GitHub",
+    "speaker": "Konata",
+    "lines": {
+      "start": "Punya ide proyek atau ingin berkolaborasi? Kirim email saja, nanti dibalas secepatnya",
+      "email": "Oke, aplikasi email kamu sedang dibuka",
+      "copy": "Ini alamat emailnya {email}",
+      "copied": "Sudah disalin. Tinggal tempel di aplikasi email kamu",
+      "github": "Penasaran dengan kodenya? Semua repositori ada di GitHub"
+    }
+  },
+  "settings": {
+    "darkMode": "Mode gelap"
+  },
+  "footer": {
+    "signOff": ["Terima kasih", "sudah mampir!"],
+    "backToTop": "Ke atas",
+    "copyright": "© {year} {name}"
+  }
+}

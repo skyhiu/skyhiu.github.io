@@ -1,0 +1,449 @@
+.skills {
+  --sheet-paper: var(--hair-shade);
+  --sheet-ink: var(--line-ink);
+  --board-paper: var(--fog);
+  --board-rim: var(--line-ink);
+  --marker-first: var(--scarf-red);
+  --marker-second: var(--hair-shade);
+  --marker-third: var(--line-ink);
+  --board-edge: var(--half-line);
+  --board-pad: var(--line);
+  --seam-rise: calc(var(--line) + var(--half-line));
+  --board-top: calc(var(--triple-line) + var(--seam-rise) - var(--board-pad));
+  --board-bottom: calc(var(--triple-line) + var(--sheet-corner));
+  padding: calc(var(--triple-line) + var(--seam-rise)) calc(var(--board-edge) + var(--board-pad))
+    calc(var(--board-bottom) + var(--double-line));
+}
+
+.skills[data-sheet] {
+  margin-top: calc(var(--sheet-corner) * -1 - var(--seam-rise));
+  border-radius: 0;
+  box-shadow: none;
+  z-index: 1;
+  clip-path: polygon(0 var(--seam-rise), 100% 0, 100% calc(100% - var(--seam-rise)), 0 100%);
+}
+.heading,
+.lessons {
+  position: relative;
+  z-index: 1;
+}
+
+.heading {
+  margin-top: var(--line);
+  margin-bottom: var(--double-line);
+}
+
+.board {
+  position: absolute;
+  inset: var(--board-top) var(--board-edge) var(--board-bottom);
+  border-radius: var(--half-line);
+  background: var(--board-paper);
+  box-shadow: 0 var(--quarter-line) 0 var(--ink-soft);
+}
+
+.board::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 var(--sheet-rim) var(--board-rim),
+    inset 0 calc(var(--half-line) * -1) 0 var(--board-rim);
+  pointer-events: none;
+}
+
+.lessons {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  justify-content: center;
+  gap: var(--line) var(--double-line);
+}
+
+.groupName {
+  --marker: var(--marker-first);
+  --marker-turn: -3deg;
+  position: relative;
+  display: inline-block;
+  margin-bottom: var(--half-line);
+  color: var(--marker);
+  font-family: var(--font-display);
+  font-size: var(--text-plate);
+  font-weight: 900;
+  line-height: var(--line);
+  rotate: var(--marker-turn);
+}
+
+.groupName::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: calc(var(--quarter-line) * -1);
+  height: var(--sheet-rim);
+  border-radius: var(--sheet-rim);
+  background: var(--marker);
+}
+
+.lesson:nth-child(3n + 2) .groupName {
+  --marker: var(--marker-second);
+  --marker-turn: 2deg;
+}
+
+.lesson:nth-child(3n) .groupName {
+  --marker: var(--marker-third);
+  --marker-turn: -2deg;
+}
+
+.skillNames {
+  font-family: var(--font-display);
+  font-size: var(--text-label);
+  font-weight: 900;
+  line-height: var(--leading-label);
+}
+
+.skillNames li::before {
+  content: "– ";
+  color: var(--marker);
+}
+
+.lesson:nth-child(3n + 1) .skillNames {
+  --marker: var(--marker-first);
+}
+
+.lesson:nth-child(3n + 2) .skillNames {
+  --marker: var(--marker-second);
+}
+
+.lesson:nth-child(3n) .skillNames {
+  --marker: var(--marker-third);
+}
+
+.surprised,
+.proud,
+.thinker {
+  position: absolute;
+  height: auto;
+}
+
+.surprised {
+  --place-turn: 6deg;
+  z-index: 2;
+  top: var(--half-line);
+  right: var(--half-line);
+  width: 26%;
+  max-width: 6rem;
+  filter: drop-shadow(0 var(--sticker-drop) 0 var(--ink-soft));
+}
+
+.proud {
+  z-index: 2;
+  right: calc(var(--half-line) * -1);
+  bottom: calc(var(--double-line) * -1);
+  --place-turn: 4deg;
+  width: 22%;
+  max-width: 6rem;
+  filter: drop-shadow(0 var(--sticker-drop) 0 var(--ink-soft));
+}
+
+.thinkerFrame {
+  display: none;
+}
+
+.decor {
+  position: absolute;
+  z-index: 2;
+  width: var(--decor-size);
+  height: var(--decor-size);
+}
+
+.cornerTwinkle {
+  --decor-size: calc(var(--line) + var(--half-line));
+  --place-turn: var(--tilt-sticker-back);
+  top: calc(var(--half-line) * -1);
+  left: 0;
+}
+
+.decor.endTwinkle {
+  display: none;
+}
+
+.gasp {
+  --decor-size: calc(var(--line) + var(--half-line));
+  --place-turn: var(--tilt-sticker);
+  top: calc(var(--triple-line) + var(--line));
+  right: calc(var(--half-line) * -1);
+}
+
+.gaspHeart {
+  --decor-size: var(--line);
+  --place-turn: var(--tilt-sticker);
+  top: calc(var(--half-line) * -1);
+  right: var(--line);
+}
+
+.pencil {
+  --decor-size: var(--double-line);
+  --place-turn: 45deg;
+  bottom: calc(var(--quarter-line) * -1);
+  left: var(--line);
+}
+
+@media (min-width: 64rem) {
+  .skills {
+    --board-edge: max(var(--wide-margin), (100% - var(--container)) / 2);
+    --board-pad: var(--double-line);
+    --seam-rise: var(--double-line);
+    --board-top: calc(var(--quadruple-line) + var(--seam-rise) - var(--board-pad));
+    --board-bottom: calc(var(--double-line) + var(--sheet-corner-wide));
+    padding: calc(var(--quadruple-line) + var(--seam-rise))
+      calc(var(--board-edge) + var(--board-pad)) calc(var(--board-bottom) + var(--triple-line));
+  }
+
+  .skills[data-sheet] {
+    margin-top: calc(var(--sheet-corner-wide) * -1 - var(--seam-rise));
+  }
+
+  .heading {
+    margin-top: 0;
+    margin-bottom: var(--double-line);
+  }
+
+  .lessons {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--double-line) var(--wide-gutter);
+  }
+
+  .lesson {
+    grid-column: span 3;
+  }
+
+  .lesson:nth-child(4) {
+    grid-column: 1 / span 3;
+  }
+
+  .groupName {
+    font-size: var(--text-email);
+    line-height: var(--text-email);
+  }
+
+  .skillNames {
+    font-size: var(--text-plate);
+    line-height: var(--leading-status);
+  }
+
+  .surprised,
+  .proud,
+  .gasp,
+  .gaspHeart {
+    display: none;
+  }
+
+  .thinkerFrame {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: var(--half-line);
+    display: block;
+    width: 36%;
+    max-width: 32rem;
+    clip-path: inset(-100% -100% 0 -100%);
+  }
+
+  .thinker {
+    position: relative;
+    top: var(--double-line);
+    display: block;
+    width: 100%;
+    transform: translateY(var(--thinker-sink));
+  }
+
+  .cornerTwinkle,
+  .endTwinkle {
+    --decor-size: var(--double-line);
+  }
+
+  .cornerTwinkle {
+    left: calc(var(--half-line) * -1);
+  }
+
+  .decor.endTwinkle {
+    display: block;
+    --place-turn: var(--tilt-sticker);
+    right: calc(var(--half-line) * -1);
+    bottom: calc(var(--half-line) * -1);
+  }
+
+  .pencil {
+    --decor-size: calc(var(--line) + var(--double-line));
+    bottom: calc(var(--half-line) * -1 - var(--quarter-line));
+    left: var(--double-line);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .skills[data-sheet][data-reveal="hidden"] {
+    translate: none;
+    rotate: none;
+  }
+
+  .lesson {
+    --lesson-delay: calc(
+      var(--skill-lesson-delay) + var(--stagger-index) * var(--skill-lesson-step)
+    );
+    transition:
+      opacity var(--intro-pair-duration) var(--ease-settle) var(--lesson-delay),
+      translate var(--intro-pair-duration) var(--ease-settle) var(--lesson-delay);
+  }
+
+  [data-reveal="hidden"] .lesson {
+    opacity: 0;
+    translate: 0 var(--intro-pair-rise);
+  }
+
+  .groupName::after {
+    transform-origin: 0 50%;
+    transition: scale var(--intro-pair-duration) var(--ease-settle)
+      calc(var(--lesson-delay) + var(--intro-pair-duration));
+  }
+
+  [data-reveal="hidden"] .groupName::after {
+    scale: 0 1;
+  }
+
+  .surprised,
+  .proud {
+    transform-origin: 50% 100%;
+    transition: scale var(--skill-pop-duration) var(--ease-boing) var(--skill-lesson-delay);
+  }
+
+  .proud {
+    transition-delay: calc(var(--skill-lesson-delay) + var(--skill-lesson-step) * 6);
+  }
+
+  [data-reveal="hidden"] .surprised,
+  [data-reveal="hidden"] .proud {
+    scale: 0;
+  }
+
+  .thinker {
+    transition:
+      opacity var(--reveal-figure-duration) var(--ease-settle) var(--skill-lesson-delay),
+      translate var(--reveal-figure-duration) var(--ease-spring) var(--skill-lesson-delay);
+  }
+
+  [data-reveal="hidden"] .thinker {
+    opacity: 0;
+    translate: 0 var(--reveal-figure-hop);
+  }
+
+  .decor {
+    transition: scale var(--intro-sticker-duration) var(--ease-boing)
+      calc(var(--intro-sticker-delay) + var(--stagger-index) * var(--intro-sticker-step));
+  }
+
+  [data-reveal="hidden"] .decor {
+    scale: 0;
+  }
+
+  .surprised:not([data-toy-state]),
+  .proud:not([data-toy-state]) {
+    animation:
+      konata-sway var(--idle-cycle) ease-in-out infinite alternate,
+      konata-breath calc(var(--idle-cycle) / 2) ease-in-out infinite alternate;
+    rotate: calc(var(--place-turn, 0deg) + var(--idle-sway) * var(--konata-sway));
+    transform: scale(1, calc(1 + (var(--idle-breath) - 1) * var(--konata-breath)));
+    transform-origin: 50% 100%;
+  }
+
+  .proud:not([data-toy-state]) {
+    animation-direction: alternate-reverse;
+  }
+
+  .thinker:not([data-toy-state]) {
+    animation: thinker-bob var(--idle-cycle) ease-in-out infinite alternate;
+  }
+
+  .decor svg:not([data-toy-state]) {
+    rotate: calc(var(--place-turn, 0deg) + var(--sticker-sway) * var(--idle-swing, 0));
+  }
+
+  .decor:nth-of-type(even) svg:not([data-toy-state]) {
+    rotate: calc(var(--place-turn, 0deg) - var(--sticker-sway) * var(--idle-swing, 0));
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .thinker[data-toy]:hover:not([data-toy-state]) {
+    scale: none;
+    rotate: none;
+  }
+
+  .groupName {
+    transition: rotate var(--skill-pop-duration) var(--ease-boing);
+  }
+
+  .lesson:hover .groupName {
+    rotate: 0deg;
+  }
+
+  .lesson:hover .groupName::after {
+    animation: marker-redraw var(--intro-pair-duration) var(--ease-settle);
+  }
+}
+
+@keyframes marker-redraw {
+  from {
+    scale: 0 1;
+  }
+}
+
+@property --konata-sway {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --konata-breath {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --thinker-sink {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes konata-sway {
+  from {
+    --konata-sway: -1;
+  }
+
+  to {
+    --konata-sway: 1;
+  }
+}
+
+@keyframes konata-breath {
+  to {
+    --konata-breath: 1;
+  }
+}
+
+@keyframes thinker-bob {
+  to {
+    --thinker-sink: var(--idle-bob);
+  }
+}
+
+:global(:root[data-theme="dark"]) .skills {
+  --sheet-paper: var(--night-navy);
+  --sheet-ink: var(--uniform-white);
+  --focus-ring: var(--uniform-white);
+  --board-paper: var(--line-ink);
+  --board-rim: var(--hair-blue);
+  --marker-first: var(--dusk);
+  --marker-second: var(--hair-blue);
+  --marker-third: var(--eye-green);
+}

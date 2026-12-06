@@ -1,0 +1,117 @@
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--half-line);
+  min-height: var(--target);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--font-display);
+  font-size: var(--text-plate);
+  font-weight: 900;
+  line-height: var(--line);
+  cursor: pointer;
+}
+
+.track {
+  position: relative;
+  display: block;
+  flex: none;
+  width: var(--switch-width);
+  height: var(--switch-height);
+  border-radius: var(--switch-height);
+  background: var(--hair-blue);
+  box-shadow: inset 0 0 0 var(--plate-ring) var(--uniform-white);
+}
+
+.knob {
+  position: absolute;
+  top: var(--switch-inset);
+  left: var(--switch-inset);
+  display: block;
+  width: var(--switch-knob);
+  height: var(--switch-knob);
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--dusk);
+  transform-origin: 0 50%;
+}
+
+.face {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.face * {
+  transform-box: fill-box;
+}
+
+.bite {
+  fill: var(--hair-shade);
+  transform-origin: 100% 0;
+  scale: 0;
+}
+
+.ring {
+  fill: none;
+  stroke: var(--line-ink);
+  stroke-width: 3px;
+}
+
+.switch[aria-checked="true"] .track {
+  background: var(--hair-shade);
+}
+
+.switch[aria-checked="true"] .knob {
+  translate: var(--switch-travel) 0;
+  transform-origin: 100% 50%;
+  background: var(--uniform-white);
+}
+
+.switch[aria-checked="true"] .bite {
+  scale: 1;
+}
+
+.switch[data-toy-state="press"] .knob,
+.switch[data-toy-state="hold"] .knob {
+  scale: var(--switch-stretch) 1;
+}
+
+@keyframes knob-jelly {
+  from {
+    scale: var(--switch-stretch) 1;
+  }
+
+  to {
+    scale: var(--toy-squash-deep-x) var(--toy-squash-deep-y);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track,
+  .knob,
+  .bite {
+    transition:
+      translate var(--plate-slide) var(--ease-boing),
+      scale var(--toy-boing-duration) var(--ease-spring),
+      rotate var(--toy-boing-duration) var(--ease-spring),
+      background-color var(--plate-slide) var(--ease-settle);
+  }
+
+  .switch[data-toy-state="hold"] .knob {
+    animation: knob-jelly var(--toy-wiggle-duration) var(--ease-breathe) infinite alternate;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .switch:hover:not([data-toy-state]) .knob {
+    translate: var(--switch-peek) 0;
+  }
+
+  .switch[aria-checked="true"]:hover:not([data-toy-state]) .knob {
+    translate: calc(var(--switch-travel) - var(--switch-peek)) 0;
+  }
+}

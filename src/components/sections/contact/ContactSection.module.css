@@ -1,0 +1,26 @@
+.contact {
+  --sheet-paper: var(--scarf-red);
+  --sheet-ink: var(--uniform-white);
+  --focus-ring: var(--uniform-white);
+  overflow-x: clip;
+}
+
+.contact[data-sheet] {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.heading {
+  color: var(--uniform-white);
+}
+
+:global(:root[data-theme="dark"]) .contact {
+  --sheet-paper: var(--night-red);
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .contact[data-sheet][data-reveal="hidden"] {
+    translate: none;
+    rotate: none;
+  }
+}

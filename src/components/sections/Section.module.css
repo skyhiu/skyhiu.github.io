@@ -1,0 +1,59 @@
+:where(.section) {
+  --reveal-after-sheet: 1;
+  display: grid;
+  align-content: start;
+  padding: var(--triple-line) var(--page-edge) calc(var(--triple-line) + var(--sheet-corner));
+}
+
+:where(.heading) {
+  --hop-height: var(--hop-height-section);
+  scroll-margin-top: var(--double-line);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--half-line);
+  margin-bottom: var(--line);
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: 900;
+  line-height: var(--leading-section);
+}
+
+.headingWord {
+  margin-inline-start: calc(var(--ink-offset) * var(--em-unit));
+}
+
+.headingSticker {
+  --place-turn: var(--tilt-sticker);
+  flex: none;
+  width: var(--heading-sticker);
+  height: var(--heading-sticker);
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .headingSticker {
+    transition: scale var(--intro-sticker-duration) var(--ease-settle);
+    transition-delay: calc(var(--sheet-content-delay) + var(--intro-pair-delay));
+  }
+
+  [data-reveal="hidden"] .headingSticker {
+    scale: 0;
+  }
+}
+
+@media (min-width: 64rem) {
+  :where(.section) {
+    padding: var(--quadruple-line) max(var(--wide-margin), (100% - var(--container)) / 2)
+      calc(var(--quadruple-line) + var(--sheet-corner-wide));
+  }
+
+  :where(.heading) {
+    scroll-margin-top: calc(var(--strip-reserve-wide) + var(--line));
+    font-size: var(--text-section-wide);
+    line-height: var(--leading-section-wide);
+  }
+
+  .headingSticker {
+    width: var(--heading-sticker-wide);
+    height: var(--heading-sticker-wide);
+  }
+}

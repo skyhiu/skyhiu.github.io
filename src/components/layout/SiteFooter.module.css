@@ -1,0 +1,107 @@
+.footer {
+  --sheet-paper: var(--line-ink);
+  --sheet-ink: var(--uniform-white);
+  --focus-ring: var(--uniform-white);
+  --hop-height: var(--hop-height-section);
+  display: grid;
+  gap: var(--double-line);
+  padding: var(--triple-line) var(--page-edge) calc(var(--double-line) + var(--strip-reserve));
+}
+
+.footer[data-sheet] {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.closing {
+  container-type: inline-size;
+}
+
+.signOff {
+  padding-top: calc(var(--greeting-cap-room) * var(--em-unit));
+  font-family: var(--font-display);
+  font-size: min(var(--sign-off-max), 100cqi / var(--sign-off-em));
+  font-weight: 900;
+  line-height: var(--leading-display-tight);
+}
+
+.signOffLine {
+  display: block;
+  margin-inline-start: calc(var(--ink-offset) * var(--em-unit));
+}
+
+.warmLine {
+  color: var(--dusk);
+}
+
+.controls {
+  display: grid;
+  justify-items: start;
+  gap: var(--half-line);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  color: inherit;
+  font-family: var(--font-display);
+  font-size: var(--text-plate);
+  font-weight: 900;
+  line-height: var(--line);
+  text-decoration: underline var(--plate-ring) var(--dusk);
+  text-underline-offset: var(--quarter-line);
+}
+
+.copyright {
+  padding-top: var(--line);
+  border-top: var(--hairline) solid var(--white-soft);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    text-decoration-thickness: calc(var(--plate-ring) * 2);
+  }
+}
+
+@media (min-width: 64rem) {
+  .footer {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--wide-gutter);
+    padding: var(--quadruple-line) max(var(--wide-margin), (100% - var(--container)) / 2)
+      var(--double-line);
+  }
+
+  .closing {
+    grid-column: 1 / 9;
+  }
+
+  .signOff {
+    font-size: min(var(--sign-off-max-wide), 100cqi / var(--sign-off-em));
+  }
+
+  .controls {
+    grid-column: 9 / 13;
+    align-self: end;
+    justify-items: end;
+  }
+
+  .controls > * {
+    font-size: var(--text-cta);
+  }
+
+  .copyright {
+    grid-column: 1 / 13;
+    font-size: var(--text-body-wide);
+    line-height: var(--leading-body-wide);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .footer[data-sheet][data-reveal="hidden"] {
+    translate: none;
+    rotate: none;
+  }
+}

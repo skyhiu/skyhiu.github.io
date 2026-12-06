@@ -1,0 +1,38 @@
+.letters {
+  white-space: nowrap;
+}
+
+.word {
+  white-space: nowrap;
+}
+
+.letter {
+  --place-y: calc(var(--hop) * var(--hop-height));
+  display: inline-block;
+}
+
+.key {
+  cursor: default;
+}
+
+@keyframes letter-drop {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--letter-drop) * -1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .intro .letter,
+  [data-reveal="shown"] .letter {
+    animation: letter-drop var(--intro-letter-duration) var(--ease-settle) backwards;
+    animation-delay: calc(
+      var(--sheet-content-delay) * var(--reveal-after-sheet, 0) + var(--letter-index) *
+        var(--intro-letter-step)
+    );
+  }
+
+  [data-reveal="hidden"] .letter {
+    opacity: 0;
+  }
+}

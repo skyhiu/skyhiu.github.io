@@ -1,0 +1,173 @@
+.sticker {
+  position: relative;
+  transform-origin: 50% 100%;
+  cursor: pointer;
+}
+
+.art {
+  position: relative;
+  filter: drop-shadow(0 var(--shadow-drop) 0 var(--ink-soft));
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.outlineWindow,
+.figureWindow,
+.accentLayer {
+  position: absolute;
+  inset: 0;
+}
+
+.accentLayer {
+  pointer-events: none;
+}
+
+.outlineWindow {
+  clip-path: inset(-50% -50% calc(100% - var(--window-top)) -50%);
+}
+
+.figureWindow {
+  clip-path: polygon(
+    -50% -50%,
+    150% -50%,
+    150% var(--window-top),
+    var(--window-right) var(--window-top),
+    var(--window-right) var(--window-bottom),
+    var(--window-left) var(--window-bottom),
+    var(--window-left) var(--window-top),
+    -50% var(--window-top)
+  );
+}
+
+.lift {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% var(--window-bottom);
+}
+
+.rising {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes rise-out {
+  0% {
+    translate: 0 var(--rise-start);
+  }
+
+  62% {
+    translate: 0 var(--rise-overshoot);
+  }
+
+  84% {
+    translate: 0 var(--rise-settle);
+  }
+
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes window-wiggle {
+  from {
+    rotate: calc(var(--toy-wiggle-turn) * -1);
+  }
+
+  to {
+    rotate: var(--toy-wiggle-turn);
+  }
+}
+
+@keyframes konata-hop-big {
+  0% {
+    translate: 0 var(--konata-crouch);
+    scale: var(--konata-squash-x) var(--konata-squash-y);
+  }
+
+  20% {
+    translate: 0 0;
+    scale: var(--konata-takeoff-x) var(--konata-takeoff-y);
+  }
+
+  35% {
+    translate: 0 var(--konata-hop);
+    scale: 1;
+  }
+
+  55% {
+    translate: 0 var(--konata-hop);
+    scale: 1;
+  }
+
+  80% {
+    translate: 0 0;
+    scale: var(--konata-squash-x) var(--konata-squash-y);
+  }
+
+  100% {
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rising {
+    animation: rise-out var(--intro-rise-duration) var(--ease-settle) var(--intro-rise-delay)
+      backwards;
+  }
+
+  .sticker {
+    rotate: calc(var(--idle-sway) * var(--idle-swing, 0));
+  }
+
+  .lift {
+    scale: 1 calc(1 + (var(--idle-breath) - 1) * var(--idle-swell, 0));
+  }
+
+  .sticker[data-toy-state] {
+    transition: scale var(--toy-press-duration) var(--ease-settle);
+  }
+
+  .sticker[data-toy-state] .lift {
+    transition:
+      translate var(--toy-press-duration) var(--ease-settle),
+      scale var(--toy-press-duration) var(--ease-settle);
+  }
+
+  .sticker[data-toy-state="press"] {
+    scale: var(--toy-settle-x) var(--toy-settle-y);
+  }
+
+  .sticker[data-toy-state="press"] .lift {
+    translate: 0 var(--konata-press-sink);
+    scale: var(--konata-squash-x) var(--konata-squash-y);
+  }
+
+  .sticker[data-toy-state="hold"] {
+    animation: window-wiggle var(--toy-wiggle-duration) var(--ease-breathe) infinite alternate;
+  }
+
+  .sticker[data-toy-state="hold"] .lift {
+    translate: 0 var(--konata-crouch);
+    scale: var(--konata-squash-x) var(--konata-squash-y);
+    transition-duration: var(--toy-hover-duration);
+  }
+
+  .sticker[data-toy-state="release-hold"] .lift {
+    animation: konata-hop-big var(--konata-hop-big-duration) var(--ease-settle);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticker[data-toy-state="press"],
+  .sticker[data-toy-state="hold"] {
+    opacity: var(--toy-dim);
+  }
+}

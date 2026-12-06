@@ -1,0 +1,17 @@
+.spot {
+  display: block;
+}
+
+.sticker {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 var(--sticker-drop) 0 var(--ink-soft));
+}
+
+.die {
+  stroke: var(--uniform-white);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}

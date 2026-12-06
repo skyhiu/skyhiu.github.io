@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+*.log
+.DS_Store
+
+/.claude/
+/CLAUDE.md
+/docs/
+/research/
+/assets/
+/tools/
+/.venv-images/
+__pycache__/

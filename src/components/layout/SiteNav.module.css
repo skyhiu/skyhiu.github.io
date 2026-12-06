@@ -1,0 +1,185 @@
+.strip {
+  --float: 0;
+  --float-share: calc(var(--float) * 100%);
+  --strip-paper: var(--fog);
+  --strip-edge: var(--uniform-white);
+  --strip-fill: color-mix(in srgb, var(--strip-paper) var(--float-share), var(--surface));
+  --sticker-backing: var(--strip-fill);
+  --focus-ring: var(--line-ink);
+  --plate-paper: var(--hair-shade);
+  --plate-text: var(--uniform-white);
+  position: fixed;
+  z-index: 10;
+  right: calc(var(--strip-inset) * var(--float));
+  bottom: calc(var(--strip-inset) * var(--float) + env(safe-area-inset-bottom));
+  left: calc(var(--strip-inset) * var(--float));
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--half-line);
+  height: var(--strip-height);
+  padding: var(--strip-pad-block) var(--strip-pad-inline);
+  border: var(--strip-border) solid
+    color-mix(in srgb, var(--strip-edge) var(--float-share), transparent);
+  border-radius: var(--strip-radius);
+  background: var(--strip-fill);
+  box-shadow: 0 calc(var(--shadow-drop) * var(--float)) 0
+    color-mix(in srgb, var(--ink-soft) var(--float-share), transparent);
+}
+
+.strip[data-active="about"] {
+  --plate-paper: var(--dusk);
+  --plate-text: var(--line-ink);
+}
+
+.strip[data-active="skills"] {
+  --plate-paper: var(--hair-blue);
+  --plate-text: var(--line-ink);
+}
+
+.strip[data-active="projects"] {
+  --plate-paper: var(--eye-green);
+  --plate-text: var(--line-ink);
+}
+
+.strip[data-active="contact"] {
+  --plate-paper: var(--scarf-red);
+  --plate-text: var(--uniform-white);
+}
+
+.plate {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--plate-width, 0);
+  height: var(--plate-height, 0);
+  border-radius: var(--corner);
+  background: var(--plate-paper);
+  box-shadow: inset 0 0 0 var(--plate-ring) var(--line-ink);
+  opacity: 0;
+  translate: var(--plate-x, 0) var(--plate-y, 0);
+}
+
+.strip[data-plate="placed"] .plate {
+  opacity: 1;
+}
+
+.slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: var(--corner);
+  color: var(--line-ink);
+  text-decoration: none;
+}
+
+.icon {
+  width: min(var(--sticker-icon), 100% - var(--half-line));
+  height: auto;
+}
+
+.label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.slot[data-toy-state="hold"] .label {
+  bottom: calc(100% + var(--half-line));
+  left: 50%;
+  width: auto;
+  height: auto;
+  padding: 0 var(--half-line);
+  clip-path: none;
+  border-radius: var(--corner-small);
+  background: var(--line-ink);
+  color: var(--uniform-white);
+  font-size: var(--text-label);
+  line-height: var(--leading-nav-label);
+  translate: -50% 0;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--intro-nav-rise);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .icon {
+    animation: rise var(--intro-nav-duration) var(--ease-settle) backwards;
+    animation-delay: calc(var(--intro-nav-delay) + var(--stagger-index) * var(--intro-nav-step));
+  }
+
+  .plate {
+    transition:
+      background-color 0s linear,
+      opacity var(--duration-state) var(--ease-settle);
+  }
+
+  .label {
+    transition: color 0s linear calc(var(--plate-slide) * var(--plate-wind-at));
+  }
+
+  .slot[aria-current] .label {
+    transition-delay: calc(var(--plate-slide) * var(--plate-stretch-at));
+  }
+}
+
+@media (min-width: 64rem) {
+  .strip {
+    --plate-bleed: var(--plate-bleed-wide);
+    top: var(--strip-top-wide);
+    right: auto;
+    bottom: auto;
+    left: max(var(--wide-margin), (100% - var(--container)) / 2);
+    display: flex;
+    height: var(--strip-height-wide);
+    padding: var(--strip-pad-wide);
+  }
+
+  .slot {
+    display: flex;
+    align-items: center;
+    gap: var(--slot-label-gap);
+    height: var(--target);
+    padding-inline: var(--quarter-line) var(--half-line);
+  }
+
+  .icon {
+    width: var(--sticker-icon-wide);
+    height: var(--sticker-icon-wide);
+  }
+
+  .label,
+  .slot[data-toy-state="hold"] .label {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0;
+    overflow: visible;
+    clip-path: none;
+    background: none;
+    color: inherit;
+    font-size: var(--text-label);
+    line-height: var(--leading-nav-label);
+    translate: none;
+  }
+
+  .slot[aria-current] .label {
+    color: var(--plate-text);
+  }
+}
+
+:global(:root[data-theme="dark"]) .strip {
+  --strip-paper: var(--line-ink);
+  --strip-edge: var(--white-soft);
+  --focus-ring: var(--uniform-white);
+}
+
+:global(:root[data-theme="dark"]) .slot {
+  color: var(--uniform-white);
+}

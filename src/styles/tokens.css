@@ -1,0 +1,398 @@
+:root {
+  --hair-blue: #5890e8;
+  --hair-shade: #3868a8;
+  --line-ink: #303848;
+  --uniform-white: #ffffff;
+  --scarf-red: #b04860;
+  --fog: #e8edf6;
+  --eye-green: #80c898;
+  --dusk: #e8a860;
+  --skin: #f7d1ce;
+  --ink-soft: rgb(48 56 72 / 0.25);
+  --white-soft: rgb(255 255 255 / 0.35);
+  --night-navy: color-mix(in srgb, var(--hair-shade) 50%, var(--line-ink));
+  --night-red: color-mix(in srgb, var(--scarf-red) 50%, var(--line-ink));
+  --night-green: color-mix(in srgb, var(--eye-green) 35%, var(--line-ink));
+
+  --font-display: var(--font-display-face), "Arial Narrow", sans-serif;
+  --font-text: var(--font-text-face), system-ui, sans-serif;
+
+  --line: 1.5rem;
+  --half-line: 0.75rem;
+  --quarter-line: 0.375rem;
+  --double-line: 3rem;
+  --triple-line: 4.5rem;
+  --quadruple-line: 6rem;
+  --page-edge: 1.25rem;
+  --wide-margin: 3rem;
+  --wide-gutter: 1.75rem;
+  --container: 90rem;
+  --reading-measure: 36rem;
+  --em-unit: 1em;
+
+  --text-body: 1rem;
+  --leading-body: 1.5rem;
+  --text-body-wide: 1.125rem;
+  --leading-body-wide: 1.75rem;
+  --text-small: 0.875rem;
+  --text-label: 1.25rem;
+  --leading-label: 1.5rem;
+  --text-status: 1.75rem;
+  --leading-status: 2rem;
+  --leading-nav-label: 1.75rem;
+  --text-plate: 1.5rem;
+  --text-term: 1.5rem;
+  --text-name: 2.25rem;
+  --text-name-fit: min(2.625rem, 10.9vw);
+  --text-email: 2rem;
+  --text-section: 5rem;
+  --leading-section: 4.5rem;
+  --text-section-wide: 8rem;
+  --leading-section-wide: 7.5rem;
+  --leading-display: 1.1;
+  --leading-display-tight: 0.9;
+  --tracking-caps: 0.04em;
+
+  --hero-greeting-max: 4rem;
+  --hero-greeting-max-short: 2.75rem;
+  --hero-pair-max: 2.25rem;
+  --hero-pair-max-short: 1.875rem;
+  --hero-pair-max-wide: 4.5rem;
+  --greeting-cap-room: 0.12;
+  --sign-off-max: 4rem;
+  --sign-off-max-wide: 7.5rem;
+
+  --hop-height-greeting: -0.12em;
+  --hop-height-section: -0.08em;
+  --letter-drop: 0.6em;
+  --letter-hover-hop: -0.12em;
+  --letter-grow: 1.15;
+  --ripple-step: 30ms;
+  --ripple-hop: -0.3em;
+  --ripple-hop-big: -0.55em;
+  --wave-hop: -0.2em;
+  --wave-rise: 120ms;
+  --wave-fall: 120ms;
+  --wave-step: 40ms;
+
+  --target: 3rem;
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 3px;
+  --corner: 0.75rem;
+  --corner-small: 0.375rem;
+  --plate-ring: 3px;
+  --hairline: 1px;
+  --shadow-drop: 3px;
+  --shadow-drop-small: 1px;
+  --shadow-drop-sticker: 2px;
+  --chip-pad-inline: 1rem;
+
+  --cta-height: 3.5rem;
+  --cta-height-short: 3rem;
+  --cta-height-wide: 4.5rem;
+  --text-cta: 1.625rem;
+  --text-cta-short: 1.375rem;
+  --text-cta-wide: 2rem;
+  --cta-pad: 1.75rem;
+  --cta-pad-short: 1.5rem;
+  --cta-pad-wide: 2.25rem;
+
+  --heading-sticker: 3rem;
+  --heading-sticker-wide: 4.5rem;
+  --hobby-size: 3.25rem;
+  --hobby-size-wide: 4.5rem;
+  --tilt-sticker: 12deg;
+  --tilt-sticker-back: -10deg;
+
+  --switch-width: 4.5rem;
+  --switch-height: 2.5rem;
+  --switch-knob: 2rem;
+  --switch-inset: 0.25rem;
+  --switch-travel: 2rem;
+  --switch-peek: 0.25rem;
+  --switch-stretch: 1.25;
+
+  --tape-tilt: 2deg;
+  --tape-tilt-name: -2deg;
+  --tape-slide: 100vw;
+  --tape-bleed: var(--line);
+  --text-name-label: min(4.5rem, 4.6vw);
+  --journey-marker-wide: calc(var(--line) * 1.5);
+  --about-figure-max: 22rem;
+  --about-figure-max-wide: 45rem;
+  --dizzy-orbit-top: 6%;
+  --dizzy-orbit-size: 13cqi;
+  --dizzy-orbit-x: 37cqi;
+  --dizzy-orbit-y: 7.5cqi;
+  --dizzy-orbit-turn: -8deg;
+  --dizzy-ring-back: 0.4;
+  --dizzy-orbit-half: 1.2s;
+  --dizzy-orbit-back: 0.7;
+  --dizzy-orbit-front: 1.1;
+  --peek-fade-duration: 600ms;
+  --peek-rest-filter: grayscale(0) blur(0) brightness(1);
+  --peek-hover-filter: grayscale(0.9) blur(1.5px) brightness(1.08);
+
+  --washi-ratio: 3.7;
+  --washi-opacity: 0.85;
+  --washi-stripe: 0.375rem;
+  --tear: 0.25rem;
+  --torn-ends: polygon(
+    var(--tear) 0,
+    calc(100% - var(--tear)) 0,
+    100% 14%,
+    calc(100% - var(--tear)) 33%,
+    100% 52%,
+    calc(100% - var(--tear)) 70%,
+    100% 88%,
+    calc(100% - var(--tear)) 100%,
+    var(--tear) 100%,
+    0 84%,
+    var(--tear) 66%,
+    0 47%,
+    var(--tear) 29%,
+    0 12%
+  );
+  --emphasis-stroke: 3px;
+  --emphasis-turn-compact: 35deg;
+  --emphasis-reveal-from: circle(10%);
+  --emphasis-reveal-to: circle(40%);
+
+  --photo-span: 0.992;
+  --photo-reach: 1.1457;
+  --photo-height-share: 0.98;
+  --photo-tilt: -6deg;
+  --photo-inset: 0.75rem;
+  --art-top: -0.0521;
+  --art-shift: 0.54%;
+  --frame-bottom: 1.1451;
+  --frame-overhang-x: -5.46%;
+  --frame-overhang-y: -4.5%;
+  --window-top: 64.1%;
+  --window-left: 3.56%;
+  --window-right: 89.41%;
+  --window-bottom: 96.75%;
+  --rise-start: 95%;
+  --rise-overshoot: -3%;
+  --rise-settle: 1%;
+  --hero-min-height: 40rem;
+
+  --strip-inset: 0.5rem;
+  --strip-height: 4.5rem;
+  --strip-height-wide: 4rem;
+  --strip-pad-block: 0.25rem;
+  --strip-pad-inline: 0.625rem;
+  --strip-pad-wide: 0.375rem 1rem 0.375rem 0.5rem;
+  --strip-top-wide: 1.75rem;
+  --strip-border: 2px;
+  --strip-radius: 1rem;
+  --strip-reserve: calc(var(--strip-inset) + var(--strip-height) + env(safe-area-inset-bottom));
+  --strip-reserve-wide: calc(var(--strip-top-wide) + var(--strip-height-wide) + var(--line));
+  --sticker-icon: 3.5rem;
+  --sticker-icon-wide: 3rem;
+  --slot-label-gap: 0.5rem;
+
+  --sheet-corner: 1.5rem;
+  --sheet-corner-wide: 3rem;
+  --sheet-rim: 3px;
+  --sheet-overlap: calc(var(--sheet-corner) + var(--sheet-rim) * 2);
+  --sheet-overlap-wide: calc(var(--sheet-corner-wide) + var(--sheet-rim) * 2);
+  --sheet-land: 3rem;
+  --sheet-turn: -1.5deg;
+  --sheet-land-duration: 480ms;
+  --sheet-content-delay: 160ms;
+
+  --duration-state: 250ms;
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-breathe: cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-drop: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-spring: linear(
+    0,
+    0.253,
+    0.652,
+    0.929,
+    1.049,
+    1.067,
+    1.044,
+    1.018,
+    1.002,
+    0.996,
+    0.996,
+    0.997,
+    0.999,
+    1
+  );
+  --ease-boing: linear(
+    0,
+    0.279,
+    0.761,
+    1.099,
+    1.205,
+    1.153,
+    1.054,
+    0.982,
+    0.958,
+    0.968,
+    0.988,
+    1.003,
+    1.009,
+    1.007,
+    1.003,
+    0.999,
+    1
+  );
+
+  --intro-photo-duration: 300ms;
+  --intro-rise-delay: 140ms;
+  --intro-rise-duration: 500ms;
+  --intro-letter-step: 25ms;
+  --intro-letter-duration: 280ms;
+  --intro-pair-delay: 300ms;
+  --intro-pair-duration: 280ms;
+  --intro-pair-rise: 0.75rem;
+  --intro-cta-delay: 420ms;
+  --intro-twinkle-delay: 420ms;
+  --intro-twinkle-step: 45ms;
+  --intro-twinkle-duration: 480ms;
+  --intro-sticker-delay: 520ms;
+  --intro-sticker-step: 40ms;
+  --intro-sticker-duration: 260ms;
+  --intro-nav-delay: 140ms;
+  --intro-nav-step: 40ms;
+  --intro-nav-duration: 240ms;
+  --intro-nav-rise: 1.5rem;
+  --intro-emphasis-delay: 640ms;
+  --intro-emphasis-duration: 200ms;
+  --reveal-figure-duration: 420ms;
+  --reveal-figure-hop: 1.5rem;
+  --skill-lesson-delay: calc(var(--sheet-content-delay) + var(--intro-pair-delay));
+  --skill-lesson-step: 40ms;
+  --skill-pop-duration: 420ms;
+
+  --toy-press-duration: 120ms;
+  --toy-hover-duration: 300ms;
+  --toy-boing-duration: 420ms;
+  --toy-boing-big-duration: 620ms;
+  --toy-wiggle-duration: 160ms;
+  --toy-return-duration: 600ms;
+  --toy-hover-scale: 1.03;
+  --toy-hover-turn: -1deg;
+  --toy-squash-x: 1.06;
+  --toy-squash-y: 0.92;
+  --toy-squash-deep-x: 1.1;
+  --toy-squash-deep-y: 0.86;
+  --toy-stretch-x: 0.94;
+  --toy-stretch-y: 1.12;
+  --toy-stretch-rise: -8%;
+  --toy-settle-x: 1.03;
+  --toy-settle-y: 0.97;
+  --toy-wiggle-turn: 2deg;
+  --toy-lift: 1.15;
+  --toy-sticker-hover: 1.08;
+  --toy-pop: 1.3;
+  --toy-pop-turn: 18deg;
+  --toy-dim: 0.72;
+  --toy-lifted-drop: 8px;
+  --press-rise: -3px;
+  --press-sink: 2px;
+  --press-turn: -1.5deg;
+  --press-scale: 0.97;
+  --press-scale-deep: 0.94;
+  --jelly-squash-at: 0.25;
+
+  --idle-cycle: 2s;
+  --idle-rounds: 2;
+  --idle-start: 800ms;
+  --idle-fade: 600ms;
+  --idle-breath: 1.015;
+  --idle-sway: 1.2deg;
+  --idle-bob: var(--quarter-line);
+
+  --konata-hop: -2.5%;
+  --konata-crouch: 6%;
+  --konata-press-sink: 3%;
+  --konata-tap-dip: 0.02;
+  --konata-squash-x: 1.04;
+  --konata-squash-y: 0.95;
+  --konata-takeoff-x: 0.98;
+  --konata-takeoff-y: 1.03;
+  --konata-hop-duration: 520ms;
+  --konata-hop-big-duration: 720ms;
+
+  --plate-slide: 420ms;
+  --plate-lead: 6px;
+  --plate-bleed: 0px;
+  --plate-bleed-wide: 3px;
+  --plate-squeeze: 2px;
+  --plate-wind: 3px;
+  --plate-bulge: 4px;
+  --plate-arc: 2px;
+  --plate-thin-min: 0.78;
+  --plate-stretch-max: 2.2;
+  --plate-trail-share: 0.1;
+  --plate-wind-at: 0.14;
+  --plate-stretch-at: 0.42;
+  --plate-catch-at: 0.68;
+  --plate-rebound-at: 0.84;
+  --plate-dip-x: 1.02;
+  --plate-dip-y: 0.96;
+  --slap-delay: 0ms;
+  --slap-impact-share: 0.55;
+  --slap-lift: 1.1;
+  --slap-rebound-x: 0.97;
+  --slap-rebound-y: 1.04;
+  --impact-time: calc(var(--slap-delay) + var(--toy-boing-duration) * var(--slap-impact-share));
+  --pour-step: 40ms;
+  --pour-band: 80ms;
+  --scroll-settle: 160ms;
+  --peek-delay: calc(var(--toy-hover-duration) * var(--jelly-squash-at));
+  --story-delay: calc(var(--impact-time) + 40ms);
+  --story-duration: 360ms;
+  --glance-shift: 1.2px;
+  --smile-shift: 0.6px;
+  --smile-grin: 1.2;
+
+  --project-slide: 84%;
+  --project-slide-sway: 3deg;
+  --project-slide-shrink: 0.94;
+  --project-card-share: 34%;
+  --project-card-share-short: 28%;
+  --project-card-share-wide: 40%;
+  --project-card-tilt: 6deg;
+  --project-card-tilt-wide: 4deg;
+  --project-card-hop: -0.75rem;
+  --project-card-hop-duration: 460ms;
+  --project-screen-tilt: -2deg;
+  --project-screen-tilt-wide: -3deg;
+  --project-screen-ratio: 1.6;
+  --project-nudge-duration: 900ms;
+  --project-nudge-delay: 700ms;
+  --project-letter-hop: -0.12em;
+  --chibi-ratio: 640 / 788;
+  --shot-shift: 0.75rem;
+  --shot-shift-wide: 1.5rem;
+  --shot-snap-duration: 320ms;
+  --sticker-sway: 4deg;
+
+  --stage-height: calc(var(--line) * 11);
+  --stage-height-wide: calc(var(--line) * 22);
+  --dialog-measure-wide: 52ch;
+  --mood-stripe-angle: -45deg;
+  --sprite-rise: var(--line);
+  --box-overlap: var(--double-line);
+  --mood-focus: 50% 30%;
+  --mood-focus-wide: 30% 30%;
+  --mood-dot: 0.1875rem;
+  --mood-ray: 7.5deg;
+  --mood-ray-reach: 12rem;
+  --mood-ray-fade: 24rem;
+  --mood-ray-reach-wide: 24rem;
+  --mood-ray-fade-wide: 56rem;
+  --mood-line: 1.5deg;
+  --mood-line-gap: 6deg;
+  --mood-grow: 1.06;
+  --reaction-swap-duration: 240ms;
+  --reaction-hop: -0.375rem;
+  --type-step: 30ms;
+  --next-bob-duration: 900ms;
+}

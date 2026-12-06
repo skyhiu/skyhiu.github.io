@@ -1,0 +1,39 @@
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.dusk {
+  fill: var(--dusk);
+}
+
+.ink {
+  fill: var(--line-ink);
+}
+
+.shade {
+  fill: var(--line-ink);
+  fill-opacity: 0.3;
+}
+
+.white {
+  fill: var(--uniform-white);
+}
+
+.red {
+  fill: var(--scarf-red);
+}
+
+.green {
+  fill: var(--eye-green);
+}
+
+.blue {
+  fill: var(--hair-blue);
+}
+
+.hairShade {
+  fill: var(--hair-shade);
+}

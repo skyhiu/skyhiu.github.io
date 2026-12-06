@@ -1,0 +1,31 @@
+[data-sheet] {
+  position: relative;
+  margin-top: calc(var(--sheet-corner) * -1);
+  border-radius: var(--sheet-corner) var(--sheet-corner) 0 0;
+  background: var(--sheet-paper);
+  box-shadow:
+    0 calc(var(--sheet-rim) * -1) 0 var(--uniform-white),
+    0 calc(var(--sheet-rim) * -2) 0 var(--ink-soft);
+  color: var(--sheet-ink);
+  transform-origin: 50% 0;
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  [data-sheet] {
+    transition:
+      translate var(--sheet-land-duration) var(--ease-boing),
+      rotate var(--sheet-land-duration) var(--ease-boing);
+  }
+
+  [data-sheet][data-reveal="hidden"] {
+    translate: 0 var(--sheet-land);
+    rotate: var(--sheet-turn);
+  }
+}
+
+@media (min-width: 64rem) {
+  [data-sheet] {
+    margin-top: calc(var(--sheet-corner-wide) * -1);
+    border-radius: var(--sheet-corner-wide) var(--sheet-corner-wide) 0 0;
+  }
+}

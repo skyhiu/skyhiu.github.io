@@ -1,0 +1,269 @@
+[data-toy] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+span[data-toy] {
+  display: inline-block;
+}
+
+[data-toy="squish"],
+[data-toy="letter"] {
+  transform-origin: 50% 100%;
+}
+
+[data-toy="squish"],
+[data-toy="press"],
+[data-toy="sticker"] {
+  translate: calc(var(--place-x, 0px) + var(--toy-x, 0px))
+    calc(var(--place-y, 0px) + var(--toy-y, 0px));
+  rotate: var(--place-turn, 0deg);
+}
+
+[data-toy="letter"] {
+  translate: 0 var(--place-y, 0px);
+}
+
+[data-toy="sticker"] {
+  --sticker-drop: var(--shadow-drop-sticker);
+  pointer-events: auto;
+  cursor: grab;
+}
+
+[data-toy="sticker"][data-toy-state="drag"] {
+  --sticker-drop: var(--toy-lifted-drop);
+  cursor: grabbing;
+}
+
+[data-toy="sticker"][data-pinned] {
+  cursor: pointer;
+}
+
+@keyframes toy-wiggle {
+  from {
+    rotate: calc(var(--place-turn, 0deg) - var(--toy-wiggle-turn));
+  }
+
+  to {
+    rotate: calc(var(--place-turn, 0deg) + var(--toy-wiggle-turn));
+  }
+}
+
+@keyframes toy-boing {
+  0% {
+    scale: var(--toy-squash-x) var(--toy-squash-y);
+  }
+
+  35% {
+    scale: var(--toy-stretch-x) var(--toy-stretch-y);
+  }
+
+  70% {
+    scale: var(--toy-settle-x) var(--toy-settle-y);
+  }
+
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes toy-boing-big {
+  0% {
+    scale: var(--toy-squash-deep-x) var(--toy-squash-deep-y);
+  }
+
+  30% {
+    scale: var(--toy-stretch-x) var(--toy-stretch-y);
+    translate: var(--place-x, 0px) calc(var(--place-y, 0px) + var(--toy-stretch-rise));
+  }
+
+  60% {
+    scale: var(--toy-squash-x) var(--toy-squash-y);
+    translate: var(--place-x, 0px) var(--place-y, 0px);
+  }
+
+  80% {
+    scale: var(--toy-settle-x) var(--toy-settle-y);
+  }
+
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes press-boing {
+  0% {
+    scale: var(--press-scale);
+  }
+
+  50% {
+    scale: var(--toy-settle-y) var(--toy-settle-x);
+  }
+
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes sticker-pop {
+  0% {
+    scale: var(--toy-lift);
+  }
+
+  40% {
+    scale: var(--toy-pop);
+    rotate: calc(var(--place-turn, 0deg) + var(--toy-pop-turn));
+  }
+
+  75% {
+    scale: var(--toy-settle-y);
+  }
+
+  100% {
+    scale: 1;
+    rotate: var(--place-turn, 0deg);
+  }
+}
+
+@keyframes letter-ripple {
+  40% {
+    translate: 0 calc(var(--place-y, 0px) + var(--ripple-height));
+    scale: var(--toy-stretch-x) var(--toy-stretch-y);
+  }
+
+  75% {
+    translate: 0 var(--place-y, 0px);
+    scale: var(--toy-settle-x) var(--toy-settle-y);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-toy="squish"],
+  [data-toy="press"],
+  [data-toy="letter"] {
+    transition:
+      scale var(--toy-hover-duration) var(--ease-spring),
+      rotate var(--toy-hover-duration) var(--ease-spring),
+      translate var(--toy-hover-duration) var(--ease-spring);
+  }
+
+  [data-toy="sticker"] {
+    transition:
+      scale var(--toy-hover-duration) var(--ease-spring),
+      translate var(--toy-return-duration) var(--ease-spring);
+  }
+
+  [data-toy="sticker"][data-toy-state="drag"] {
+    transition: scale var(--toy-press-duration) var(--ease-settle);
+  }
+
+  [data-toy][data-toy-state="press"] {
+    transition-duration: var(--toy-press-duration);
+  }
+
+  [data-toy="squish"][data-toy-state="press"] {
+    scale: var(--toy-squash-x) var(--toy-squash-y);
+  }
+
+  [data-toy="squish"][data-toy-state="hold"] {
+    scale: var(--toy-squash-deep-x) var(--toy-squash-deep-y);
+    animation: toy-wiggle var(--toy-wiggle-duration) var(--ease-breathe) infinite alternate;
+  }
+
+  [data-toy="squish"][data-toy-state="release"] {
+    animation: toy-boing var(--toy-boing-duration) var(--ease-settle);
+  }
+
+  [data-toy="squish"][data-toy-state="release-hold"] {
+    animation: toy-boing-big var(--toy-boing-big-duration) var(--ease-settle);
+  }
+
+  [data-toy="press"][data-toy-state="press"] {
+    translate: 0 var(--press-sink);
+    rotate: 0deg;
+    scale: var(--press-scale);
+  }
+
+  [data-toy="press"][data-toy-state="hold"] {
+    translate: 0 var(--press-sink);
+    scale: var(--press-scale-deep);
+    animation: toy-wiggle var(--toy-wiggle-duration) var(--ease-breathe) infinite alternate;
+  }
+
+  [data-toy="press"][data-toy-state="release"] {
+    animation: press-boing var(--toy-boing-duration) var(--ease-settle);
+  }
+
+  [data-toy="press"][data-toy-state="release-hold"] {
+    animation: toy-boing var(--toy-boing-duration) var(--ease-settle);
+  }
+
+  [data-toy="letter"][data-toy-state="press"] {
+    scale: var(--toy-squash-x) var(--toy-squash-y);
+  }
+
+  [data-toy="letter"][data-toy-state="hold"] {
+    scale: var(--letter-grow);
+    animation: toy-wiggle var(--toy-wiggle-duration) var(--ease-breathe) infinite alternate;
+  }
+
+  [data-toy-ripple="small"] {
+    --ripple-height: var(--ripple-hop);
+  }
+
+  [data-toy-ripple="big"] {
+    --ripple-height: var(--ripple-hop-big);
+  }
+
+  [data-toy-ripple] [data-toy="letter"]:not([data-toy-state="hold"]) {
+    animation: letter-ripple var(--toy-boing-duration) var(--ease-settle) backwards;
+    animation-delay: calc(
+      max(var(--letter-index) - var(--ripple-from), var(--ripple-from) - var(--letter-index)) *
+        var(--ripple-step)
+    );
+  }
+
+  [data-toy="sticker"][data-toy-state="press"],
+  [data-toy="sticker"][data-toy-state="drag"] {
+    scale: var(--toy-lift);
+  }
+
+  [data-toy="sticker"][data-toy-state="hold"] {
+    --sticker-drop: var(--toy-lifted-drop);
+    scale: var(--toy-lift);
+    animation: toy-wiggle var(--toy-wiggle-duration) var(--ease-breathe) infinite alternate;
+  }
+
+  [data-toy="sticker"][data-toy-state="release"],
+  [data-toy="sticker"][data-toy-state="release-hold"] {
+    animation: sticker-pop var(--toy-boing-duration) var(--ease-settle);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  [data-toy="squish"]:hover:not([data-toy-state]) {
+    scale: var(--toy-hover-scale);
+    rotate: calc(var(--place-turn, 0deg) + var(--toy-hover-turn));
+  }
+
+  [data-toy="press"]:not([data-wave], [data-jelly]):hover:not([data-toy-state]) {
+    translate: 0 var(--press-rise);
+    rotate: var(--press-turn);
+  }
+
+  [data-toy="letter"]:hover:not([data-toy-state]) {
+    translate: 0 calc(var(--place-y, 0px) + var(--letter-hover-hop));
+  }
+
+  [data-toy="sticker"]:hover:not([data-toy-state]) {
+    scale: var(--toy-sticker-hover);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-toy][data-toy-state="press"],
+  [data-toy][data-toy-state="hold"],
+  [data-toy][data-toy-state="drag"] {
+    opacity: var(--toy-dim);
+  }
+}

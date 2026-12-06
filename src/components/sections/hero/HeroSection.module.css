@@ -1,0 +1,399 @@
+.hero {
+  --greeting-size: min(var(--hero-greeting-max), 100cqi / var(--greeting-line-em));
+  --pair-size: min(var(--hero-pair-max), 100cqi / var(--pair-em));
+  --greeting-stack: calc(
+    var(--greeting-lines) * var(--leading-display-tight) + var(--greeting-cap-room) + 2 *
+      var(--leading-display) * var(--greeting-word-em) / var(--pair-em)
+  );
+  --hop-height: var(--hop-height-greeting);
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  justify-items: center;
+  height: calc(100svh + var(--sheet-overlap));
+  min-height: calc(var(--hero-min-height) + var(--sheet-overlap));
+  padding: var(--line) var(--page-edge)
+    calc(var(--strip-reserve) + var(--line) + var(--sheet-overlap));
+  container-type: inline-size;
+  overflow: clip;
+}
+
+.copy {
+  display: contents;
+}
+
+.greeting,
+.introduction {
+  position: relative;
+  z-index: 3;
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: var(--leading-display);
+  text-align: center;
+}
+
+.greeting {
+  grid-row: 1;
+  font-size: var(--greeting-size);
+}
+
+.introduction {
+  grid-row: 3;
+  display: grid;
+  justify-items: center;
+  font-size: var(--pair-size);
+}
+
+.line {
+  white-space: nowrap;
+  cursor: default;
+}
+
+.warm {
+  color: var(--accent-warm);
+}
+
+.cool {
+  color: var(--accent-cool);
+}
+
+.ctaSlot {
+  position: relative;
+  z-index: 4;
+  grid-row: 4;
+  margin-top: var(--line);
+}
+
+.stage {
+  position: relative;
+  grid-row: 2;
+  justify-self: stretch;
+  margin-inline: calc(var(--page-edge) * -1);
+  container-type: size;
+}
+
+.photo {
+  --photo-width: min(
+    (100cqi - var(--photo-inset) * 2) / var(--photo-span),
+    (100cqb - var(--half-line) - var(--line)) / (var(--frame-bottom) - var(--art-top))
+  );
+  --art-room-below: max(
+    var(--line),
+    round(
+      down,
+      (100cqb - (var(--frame-bottom) - var(--art-top)) * var(--photo-width)) / 2,
+      var(--quarter-line)
+    )
+  );
+  position: absolute;
+  z-index: 1;
+  top: calc(100cqb - var(--art-room-below) - var(--frame-bottom) * var(--photo-width));
+  left: 50%;
+  width: var(--photo-width);
+  translate: calc(-50% + var(--art-shift)) 0;
+  rotate: var(--photo-tilt);
+}
+
+.spot,
+.twinkle,
+.emphasis,
+.washi {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--spot-y) * 100%);
+  left: calc(var(--spot-x) * 100%);
+  width: calc(var(--spot-size) * 100%);
+  translate: -50% -50%;
+}
+
+.spot,
+.twinkle,
+.emphasis {
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.spot {
+  --place-turn: calc(var(--spot-tilt) * 1deg - var(--photo-tilt));
+}
+
+.twinkle {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.twinkle svg {
+  pointer-events: none;
+}
+
+.photo .wideOnly {
+  display: none;
+}
+
+.washi {
+  aspect-ratio: var(--washi-ratio);
+}
+
+.tape {
+  --place-turn: calc(var(--spot-tilt) * 1deg);
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0 var(--washi-stripe),
+      var(--white-soft) 0 calc(var(--washi-stripe) * 2)
+    ),
+    var(--eye-green);
+  opacity: var(--washi-opacity);
+  clip-path: var(--torn-ends);
+}
+
+.emphasis {
+  overflow: visible;
+  fill: none;
+  stroke: var(--on-surface);
+  stroke-width: var(--emphasis-stroke);
+  stroke-linecap: round;
+  rotate: var(--emphasis-turn-compact);
+}
+
+.emphasis path {
+  vector-effect: non-scaling-stroke;
+}
+
+@media (max-height: 49.99rem) {
+  .hero {
+    --greeting-size: min(var(--hero-greeting-max-short), 100cqi / var(--greeting-line-em));
+    --pair-size: min(var(--hero-pair-max-short), 100cqi / var(--pair-em));
+  }
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+    column-gap: var(--wide-gutter);
+    justify-items: stretch;
+    height: auto;
+    min-height: calc(100svh + var(--sheet-overlap-wide));
+    max-width: calc(var(--container) + var(--wide-margin) * 2);
+    margin-inline: auto;
+    padding: var(--strip-reserve-wide) var(--wide-margin)
+      calc(var(--double-line) + var(--sheet-corner-wide) + var(--sheet-overlap-wide));
+    container-type: normal;
+    overflow: visible;
+  }
+
+  .copy {
+    --greeting-size: min(
+      100cqi / var(--greeting-word-em),
+      (
+          100svh - var(--strip-reserve-wide) - var(--sheet-corner-wide) - var(--double-line) * 2 -
+            var(--line) - var(--cta-height-wide)
+        ) /
+        var(--greeting-stack)
+    );
+    --pair-size: min(
+      var(--hero-pair-max-wide),
+      var(--greeting-size) * var(--greeting-word-em) / var(--pair-em)
+    );
+    position: relative;
+    z-index: 3;
+    display: grid;
+    justify-items: start;
+    align-self: end;
+    grid-column: 1 / span 6;
+    grid-row: 1;
+    container-type: inline-size;
+  }
+
+  .greeting,
+  .introduction {
+    grid-row: auto;
+    text-align: start;
+  }
+
+  .greeting {
+    margin-bottom: var(--double-line);
+    padding-top: calc(var(--greeting-cap-room) * var(--em-unit));
+    line-height: var(--leading-display-tight);
+  }
+
+  .greetingWord {
+    display: block;
+    margin-inline-start: calc(var(--ink-offset) * var(--em-unit));
+  }
+
+  .introduction {
+    justify-items: start;
+  }
+
+  .line {
+    margin-inline-start: calc(var(--ink-offset) * var(--em-unit));
+  }
+
+  .ctaSlot {
+    grid-row: auto;
+  }
+
+  .stage {
+    display: grid;
+    justify-items: end;
+    align-self: end;
+    grid-column: 7 / -1;
+    grid-row: 1;
+    margin-inline: 0;
+    container-type: normal;
+  }
+
+  .photo {
+    --photo-width: min(
+      100% - var(--wide-gutter),
+      (100svh - var(--strip-reserve-wide) - var(--sheet-corner-wide) - var(--double-line)) *
+        var(--photo-height-share) / var(--photo-reach)
+    );
+    position: relative;
+    top: auto;
+    left: auto;
+    translate: var(--frame-overhang-x) var(--frame-overhang-y);
+  }
+
+  .photo .wideOnly {
+    display: block;
+  }
+
+  .photo .compactOnly {
+    display: none;
+  }
+
+  .emphasis {
+    width: calc(var(--spot-size-wide) * 100%);
+    rotate: none;
+  }
+}
+
+@keyframes slap {
+  0% {
+    scale: 1.12;
+  }
+
+  60% {
+    scale: 0.97;
+  }
+
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes pop {
+  0% {
+    scale: 0;
+  }
+
+  70% {
+    scale: 1.18;
+  }
+
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--intro-pair-rise);
+  }
+}
+
+@keyframes twinkle {
+  0% {
+    opacity: 0;
+    scale: 0.5;
+    rotate: 0deg;
+  }
+
+  30% {
+    opacity: 1;
+    scale: 1.1;
+  }
+
+  70% {
+    opacity: 1;
+    scale: 0.9;
+  }
+
+  100% {
+    opacity: 0;
+    scale: 0.6;
+    rotate: 90deg;
+  }
+}
+
+@keyframes burst-out {
+  from {
+    clip-path: var(--emphasis-reveal-from);
+  }
+
+  to {
+    clip-path: var(--emphasis-reveal-to);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .introduction {
+    animation: rise-in var(--intro-pair-duration) var(--ease-settle) var(--intro-pair-delay)
+      backwards;
+  }
+
+  .ctaSlot {
+    animation: rise-in var(--intro-pair-duration) var(--ease-settle) var(--intro-cta-delay)
+      backwards;
+  }
+
+  .twinkle {
+    animation: twinkle var(--intro-twinkle-duration) var(--ease-settle) backwards;
+    animation-delay: calc(
+      var(--intro-twinkle-delay) + var(--stagger-index) * var(--intro-twinkle-step)
+    );
+  }
+
+  .photo:has([data-toy-state="release-hold"]) .twinkle {
+    animation: twinkle var(--intro-twinkle-duration) var(--ease-settle) backwards;
+    animation-delay: calc(var(--stagger-index) * var(--intro-twinkle-step));
+  }
+
+  .photo:has([data-toy-state="release-hold"]) .emphasis {
+    animation: burst-out var(--intro-emphasis-duration) var(--ease-settle) var(--intro-twinkle-step)
+      backwards;
+  }
+
+  .spot svg:not([data-toy-state]) {
+    rotate: calc(var(--place-turn) + var(--sticker-sway) * var(--idle-swing, 0));
+  }
+
+  .spot:nth-child(even) svg:not([data-toy-state]) {
+    rotate: calc(var(--place-turn) - var(--sticker-sway) * var(--idle-swing, 0));
+  }
+
+  .photo {
+    animation: slap var(--intro-photo-duration) var(--ease-settle) backwards;
+  }
+
+  .spot,
+  .washi {
+    animation: pop var(--intro-sticker-duration) var(--ease-settle) backwards;
+    animation-delay: calc(
+      var(--intro-sticker-delay) + var(--stagger-index) * var(--intro-sticker-step)
+    );
+  }
+
+  .emphasis {
+    animation: burst-out var(--intro-emphasis-duration) var(--ease-settle)
+      var(--intro-emphasis-delay) backwards;
+  }
+}

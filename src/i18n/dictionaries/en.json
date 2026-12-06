@@ -1,0 +1,69 @@
+{
+  "metadata": {
+    "title": "Muhammad Riva Alghifari — Software Engineer",
+    "description": "Portfolio of Muhammad Riva Alghifari, a software engineer getting deeper into fullstack. Web apps, small games, and a few tools.",
+    "openGraphLocale": "en_US"
+  },
+  "navigation": {
+    "label": "Main navigation",
+    "home": "Home",
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  "hero": {
+    "greeting": ["Welcome", "Aboard!"],
+    "introLead": "I’m",
+    "titleLead": "A",
+    "titleKey": "Software Engineer",
+    "cta": "View My Projects",
+    "photoAlt": "Illustration of Konata smiling and pointing up, popping out of a window"
+  },
+  "about": {
+    "heading": "About",
+    "roleHeading": "Role and interests",
+    "educationHeading": "Education history"
+  },
+  "skills": {
+    "heading": "Skills"
+  },
+  "projects": {
+    "heading": "Projects",
+    "indexLabel": "Pick a project",
+    "stackLabel": "Stack",
+    "demoLabel": "Open demo",
+    "repoLabel": "Repo",
+    "newTabNote": "opens in a new tab",
+    "screens": {
+      "copy": "Copy",
+      "clicks": "clicks this week",
+      "today": "Today",
+      "habits": ["Read 10 pages", "Push a commit", "Bed by 11"],
+      "streak": "12 day streak",
+      "columns": ["Applied", "Interview", "Offer"]
+    }
+  },
+  "contact": {
+    "heading": "Contact",
+    "sendEmail": "Send an email",
+    "copyEmail": "Copy email",
+    "github": "GitHub",
+    "speaker": "Konata",
+    "lines": {
+      "start": "Got a project, a collab idea, or just wanna say hi? The inbox is open",
+      "email": "Opening your mail app now",
+      "copy": "Here's the address {email}",
+      "copied": "Copied and ready to paste into your mail app",
+      "github": "Curious about the code? It's all up on GitHub"
+    }
+  },
+  "settings": {
+    "darkMode": "Dark mode"
+  },
+  "footer": {
+    "signOff": ["Thanks for", "stopping by!"],
+    "backToTop": "Back to top",
+    "copyright": "© {year} {name}"
+  }
+}

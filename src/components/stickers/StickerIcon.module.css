@@ -1,0 +1,292 @@
+.icon {
+  --pour-from: var(--uniform-white);
+  display: block;
+  overflow: visible;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.house,
+.code {
+  --pour-to: var(--hair-blue);
+}
+
+.person,
+.envelope {
+  --pour-to: var(--dusk);
+}
+
+.folder {
+  --pour-to: var(--eye-green);
+}
+
+.kissLine {
+  fill: var(--ink-soft);
+  stroke: var(--ink-soft);
+  stroke-width: 8px;
+}
+
+.kissGap {
+  fill: var(--sticker-backing, var(--fog));
+  stroke: var(--sticker-backing, var(--fog));
+  stroke-width: 6.8px;
+}
+
+.die {
+  fill: var(--uniform-white);
+  stroke: var(--uniform-white);
+  stroke-width: 6.2px;
+}
+
+.glyph {
+  fill: var(--line-ink);
+  stroke: var(--line-ink);
+  stroke-width: 1.6px;
+}
+
+.peel {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  filter: drop-shadow(0 var(--shadow-drop-small) 0 var(--ink-soft));
+}
+
+.pour stop {
+  stop-color: var(--pour-from);
+}
+
+.active .pour stop,
+.peek .pour stop {
+  stop-color: var(--pour-to);
+}
+
+.door,
+.eye,
+.smile {
+  fill: var(--pour-paint);
+}
+
+.eye,
+.smile {
+  transform-box: fill-box;
+}
+
+.eye {
+  transform-origin: 50% 50%;
+  translate: calc(var(--look, 0) * var(--glance-shift)) 0;
+}
+
+.smile {
+  transform-origin: 50% 0;
+  translate: calc(var(--look, 0) * var(--smile-shift)) 0;
+}
+
+.bracket,
+.snapLine {
+  fill: none;
+  stroke: var(--pour-paint);
+}
+
+.bracket {
+  stroke-width: 1.5px;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.openBracket {
+  --bracket-side: -1;
+}
+
+.closeBracket {
+  --bracket-side: 1;
+}
+
+.snapLine {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+
+.folderLip {
+  stroke-width: 1px;
+}
+
+.flap {
+  stroke-width: 1.2px;
+}
+
+.active .smile {
+  scale: var(--smile-grin);
+}
+
+@keyframes sticker-slap {
+  0% {
+    scale: 1;
+    animation-timing-function: var(--ease-settle);
+  }
+
+  35% {
+    scale: var(--slap-lift);
+    animation-timing-function: var(--ease-drop);
+  }
+
+  55% {
+    scale: var(--toy-squash-deep-x) var(--toy-squash-deep-y);
+    animation-timing-function: var(--ease-settle);
+  }
+
+  75% {
+    scale: var(--slap-rebound-x) var(--slap-rebound-y);
+    animation-timing-function: var(--ease-breathe);
+  }
+}
+
+@keyframes backing-hide {
+  0% {
+    opacity: 1;
+  }
+
+  12%,
+  85% {
+    opacity: 0;
+  }
+}
+
+@keyframes blink {
+  0% {
+    scale: 1;
+    animation-timing-function: var(--ease-drop);
+  }
+
+  22%,
+  40% {
+    scale: 1 0.15;
+    animation-timing-function: var(--ease-settle);
+  }
+
+  70% {
+    scale: 1 1.2;
+    animation-timing-function: var(--ease-breathe);
+  }
+}
+
+@keyframes grin {
+  0% {
+    scale: 1;
+  }
+
+  55% {
+    scale: 1.35;
+  }
+}
+
+@keyframes bracket-push {
+  0% {
+    translate: 0 0;
+    animation-timing-function: var(--ease-breathe);
+  }
+
+  18% {
+    translate: calc(var(--bracket-side) * -0.8px) 0;
+    animation-timing-function: var(--ease-settle);
+  }
+
+  48% {
+    translate: calc(var(--bracket-side) * 2.4px) 0;
+    animation-timing-function: var(--ease-breathe);
+  }
+
+  72% {
+    translate: calc(var(--bracket-side) * -0.3px) 0;
+    animation-timing-function: var(--ease-settle);
+  }
+}
+
+@keyframes slash-hop {
+  18% {
+    translate: 0 0.6px;
+    animation-timing-function: var(--ease-settle);
+  }
+
+  48% {
+    translate: 0 -1.8px;
+    animation-timing-function: var(--ease-breathe);
+  }
+
+  72% {
+    translate: 0 0.3px;
+    animation-timing-function: var(--ease-settle);
+  }
+}
+
+@keyframes line-snap {
+  18% {
+    translate: 0 -0.7px;
+    animation-timing-function: var(--ease-drop);
+  }
+
+  45% {
+    translate: 0 1.1px;
+    scale: 1.06 0.75;
+    animation-timing-function: var(--ease-settle);
+  }
+
+  70% {
+    translate: 0 -0.3px;
+    scale: 1 1.05;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .eye,
+  .smile {
+    transition:
+      translate var(--toy-boing-duration) var(--ease-boing)
+        calc(var(--plate-slide) * var(--plate-wind-at)),
+      scale var(--toy-press-duration) var(--ease-settle);
+  }
+
+  .active .smile {
+    transition-property: translate;
+  }
+
+  .pour stop {
+    transition: stop-color var(--toy-press-duration) linear;
+  }
+
+  .active .pour stop {
+    transition-duration: var(--pour-band);
+    transition-delay: calc(var(--impact-time) + var(--band) * var(--pour-step));
+  }
+
+  .peek .pour stop {
+    transition-duration: var(--pour-band);
+    transition-delay: calc(var(--peek-delay) + var(--band) * var(--pour-step));
+  }
+
+  .active:not(.settled) .peel {
+    animation: sticker-slap var(--toy-boing-duration) linear var(--slap-delay) backwards;
+  }
+
+  .active:not(.settled) :is(.kissLine, .kissGap) {
+    animation: backing-hide var(--toy-boing-duration) linear var(--slap-delay) backwards;
+  }
+
+  .active:not(.settled) .eye {
+    animation: blink var(--duration-state) linear var(--impact-time);
+  }
+
+  .active:not(.settled) .smile {
+    animation: grin var(--story-duration) var(--ease-settle) var(--story-delay) backwards;
+  }
+
+  .active:not(.settled) .bracket:not(.slash) {
+    animation: bracket-push var(--story-duration) linear var(--story-delay) backwards;
+  }
+
+  .active:not(.settled) .slash {
+    animation: slash-hop var(--story-duration) linear var(--story-delay);
+  }
+
+  .active:not(.settled) .snapLine {
+    animation: line-snap var(--story-duration) linear var(--story-delay);
+  }
+}

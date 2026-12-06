@@ -1,0 +1,7 @@
+.letters {
+  white-space: nowrap;
+}
+
+.letter {
+  display: inline-block;
+}
