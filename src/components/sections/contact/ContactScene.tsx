@@ -118,10 +118,15 @@ export function ContactScene({ copy, email, githubUrl }: ContactSceneProps) {
   };
 
   const copyEmail = () => {
+    const showAddress = () => setSpoken("copy");
+    if (!navigator.clipboard) {
+      showAddress();
+      return;
+    }
     navigator.clipboard.writeText(email).then(() => {
       setHasCopied(true);
       setSpoken("copied");
-    });
+    }, showAddress);
   };
 
   return (

@@ -171,7 +171,7 @@ export function PlayfulPointer() {
     };
 
     const startPress = (event: PointerEvent) => {
-      if (event.button !== 0) {
+      if (event.button !== 0 || !event.isPrimary) {
         return;
       }
       const reaction = reactionAt(event.target);
@@ -204,7 +204,7 @@ export function PlayfulPointer() {
         isHeld: false,
         dragOffset: null,
         holdTimer: window.setTimeout(() => {
-          if (element.dataset.toyHold === "off") {
+          if (active !== toy || element.dataset.toyHold === "off") {
             return;
           }
           toy.isHeld = true;

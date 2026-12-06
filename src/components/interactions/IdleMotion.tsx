@@ -21,12 +21,12 @@ function runIdleStage(stage: HTMLElement) {
   const playLength = cycle * readNumber(stage, "--idle-rounds") - fade;
   let firstSeenAt: number | null = null;
   let wokeAt: number | null = null;
+  let pokedAt: number | null = null;
   let strength = 0;
   let clock = 0;
   let lastFrameAt = 0;
   let frame = 0;
   let isHovered = false;
-  let isAwake = false;
   let isVisible = true;
 
   const sinceWake = (pageTime: number) =>
@@ -34,10 +34,15 @@ function runIdleStage(stage: HTMLElement) {
       ? -1
       : pageTime - Math.max(firstSeenAt, wokeAt) - wakeDelay;
 
-  const wantsMotion = (pageTime: number) => {
-    const elapsed = sinceWake(pageTime);
-    return isHovered || isAwake || (elapsed >= 0 && elapsed < playLength);
-  };
+  const isWithinPlay = (elapsed: number) => elapsed >= 0 && elapsed < playLength;
+
+  const isCountingDown = (pageTime: number) =>
+    firstSeenAt !== null && wokeAt !== null && sinceWake(pageTime) < 0;
+
+  const wantsMotion = (pageTime: number) =>
+    isHovered ||
+    isWithinPlay(sinceWake(pageTime)) ||
+    (pokedAt !== null && isWithinPlay(pageTime - pokedAt));
 
   const paint = () => {
     const eased = smoothStep(strength);
@@ -55,8 +60,7 @@ function runIdleStage(stage: HTMLElement) {
       clock += elapsed;
     }
     paint();
-    const isWaiting = sinceWake(pageTime) < 0;
-    if (isVisible && (strength > 0 || target > 0 || isWaiting)) {
+    if (isVisible && (strength > 0 || target > 0 || isCountingDown(pageTime))) {
       frame = requestAnimationFrame(tick);
     } else {
       frame = 0;
@@ -83,7 +87,7 @@ function runIdleStage(stage: HTMLElement) {
 
   const onPointerDown = (event: PointerEvent) => {
     if (event.target instanceof Element && event.target.closest("[data-toy]")) {
-      isAwake = true;
+      pokedAt = performance.now();
       wake();
     }
   };
