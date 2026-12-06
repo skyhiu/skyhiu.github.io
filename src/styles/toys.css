@@ -15,8 +15,7 @@ span[data-toy] {
 [data-toy="squish"],
 [data-toy="press"],
 [data-toy="sticker"] {
-  translate: calc(var(--place-x, 0px) + var(--toy-x, 0px))
-    calc(var(--place-y, 0px) + var(--toy-y, 0px));
+  translate: var(--toy-x, 0px) calc(var(--place-y, 0px) + var(--toy-y, 0px));
   rotate: var(--place-turn, 0deg);
 }
 
@@ -74,12 +73,12 @@ span[data-toy] {
 
   30% {
     scale: var(--toy-stretch-x) var(--toy-stretch-y);
-    translate: var(--place-x, 0px) calc(var(--place-y, 0px) + var(--toy-stretch-rise));
+    translate: 0 calc(var(--place-y, 0px) + var(--toy-stretch-rise));
   }
 
   60% {
     scale: var(--toy-squash-x) var(--toy-squash-y);
-    translate: var(--place-x, 0px) var(--place-y, 0px);
+    translate: 0 var(--place-y, 0px);
   }
 
   80% {

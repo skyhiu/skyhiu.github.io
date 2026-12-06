@@ -25,7 +25,7 @@ export function ThemeSwitch({ label }: { label: string }) {
           </svg>
         </span>
       </span>
-      <span className={styles.label}>{label}</span>
+      <span>{label}</span>
     </button>
   );
 }

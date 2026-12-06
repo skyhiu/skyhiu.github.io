@@ -5,9 +5,6 @@
   --focus-ring: var(--line-ink);
   --accent-warm: var(--scarf-red);
   --accent-cool: var(--hair-shade);
-  --panel-edge: var(--line-ink);
-  --toggle-on-face: var(--line-ink);
-  --toggle-on-text: var(--uniform-white);
 }
 
 :root[data-theme="dark"] {
@@ -17,7 +14,4 @@
   --focus-ring: var(--uniform-white);
   --accent-warm: var(--dusk);
   --accent-cool: var(--hair-blue);
-  --panel-edge: var(--hair-blue);
-  --toggle-on-face: var(--dusk);
-  --toggle-on-text: var(--line-ink);
 }

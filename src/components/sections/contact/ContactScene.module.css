@@ -347,6 +347,8 @@
 
   .line {
     max-width: var(--dialog-measure-wide);
+    font-size: var(--text-plate);
+    line-height: var(--leading-status);
   }
 
   .sprite {
@@ -356,11 +358,6 @@
   .box {
     grid-area: 2 / 1 / 3 / 13;
     padding: var(--line) var(--double-line) var(--double-line);
-  }
-
-  .line {
-    font-size: var(--text-plate);
-    line-height: var(--leading-status);
   }
 
   .choices {

@@ -11,7 +11,6 @@ export function ProjectSection({ locale, dictionary }: LocalizedContentProps) {
       heading={dictionary.projects.heading}
       sticker="sparkles"
       className={styles.projects}
-      isIdleStage
     >
       <ProjectPicker projects={projects} locale={locale} copy={dictionary.projects} />
     </Section>

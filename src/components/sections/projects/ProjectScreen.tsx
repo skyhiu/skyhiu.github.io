@@ -29,7 +29,7 @@ const fallingWords = [
 
 function LinkShortener({ copy }: { copy: ScreenCopy }) {
   return (
-    <div className={classNames(styles.app, styles.shortener)}>
+    <div className={styles.app}>
       <div className={styles.browserBar}>
         <i />
         <i />

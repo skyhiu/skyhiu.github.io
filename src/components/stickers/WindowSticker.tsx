@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
-import { classNames } from "@/lib/css";
 import styles from "./WindowSticker.module.css";
 
 const layerWidths = [560, 1067] as const;
@@ -11,12 +10,11 @@ const layerSizes = "(min-width: 64rem) 36rem, 100vw";
 interface WindowStickerProps {
   alt: string;
   accent?: ReactNode;
-  className?: string;
 }
 
-export function WindowSticker({ alt, accent, className }: WindowStickerProps) {
+export function WindowSticker({ alt, accent }: WindowStickerProps) {
   return (
-    <div className={classNames(styles.sticker, className)} data-toy="konata">
+    <div className={styles.sticker} data-toy="konata">
       <div className={styles.art}>
         <ResponsiveImage
           name="konata-jendela-frame"

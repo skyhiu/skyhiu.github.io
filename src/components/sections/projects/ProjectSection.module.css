@@ -39,7 +39,6 @@
   }
 
   .projects[data-sheet] {
-    margin-top: calc(var(--seam-rise) * -1);
     padding-top: calc(var(--quadruple-line) + var(--seam-rise));
   }
 }

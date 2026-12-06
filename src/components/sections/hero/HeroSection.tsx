@@ -12,11 +12,14 @@ import styles from "./HeroSection.module.css";
 
 type Breakpoint = "compact" | "wide";
 
-interface PhotoSpot {
-  id: string;
+interface SpotPlacement {
   x: number;
   y: number;
   size: number;
+}
+
+interface PhotoSpot extends SpotPlacement {
+  id: string;
 }
 
 interface TiltedSpot extends PhotoSpot {
@@ -77,7 +80,6 @@ const cornerWashiSpots: readonly BreakpointSpot[] = [
 ];
 
 const fingertipEmphasis = {
-  id: "fingertip-emphasis",
   x: 0.047,
   y: 0.4,
   size: 0.16,
@@ -98,7 +100,7 @@ const twinkleSpots: readonly PhotoSpot[] = [
   { id: "above-hair", x: 0.25, y: 0.15, size: 0.09 },
 ];
 
-function spotVariables({ x, y, size }: PhotoSpot, index: number) {
+function spotVariables({ x, y, size }: SpotPlacement, index: number) {
   return { "spot-x": x, "spot-y": y, "spot-size": size, "stagger-index": index };
 }
 
@@ -168,9 +170,7 @@ export function HeroSection({ locale, dictionary }: LocalizedContentProps) {
           </span>
         </h1>
         <div className={styles.ctaSlot}>
-          <ActionLink href="#projects" size="hero">
-            {copy.cta}
-          </ActionLink>
+          <ActionLink href="#projects">{copy.cta}</ActionLink>
         </div>
       </div>
       <div className={styles.stage}>
