@@ -59,17 +59,17 @@ const wholeLine = Number.POSITIVE_INFINITY;
 
 export function ContactScene({ copy, email, githubUrl }: ContactSceneProps) {
   const canCopy = useHasHydrated();
-  const [spoken, setSpoken] = useState<LineKey>("start");
+  const [lineKey, setLineKey] = useState<LineKey>("start");
   const [hasCopied, setHasCopied] = useState(false);
   const [hasBeenSeen, setHasBeenSeen] = useState(false);
   const [typedCount, setTypedCount] = useState(wholeLine);
   const [announcement, setAnnouncement] = useState("");
   const sceneRef = useRef<HTMLDivElement>(null);
   const isTypingSkippedRef = useRef(false);
-  const resting: LineKey = hasCopied ? "copied" : "start";
-  const line = copy.lines[spoken].replace("{email}", email);
-  const reaction = reactionOf[spoken];
-  const pointedChoice = spoken === "copied" ? "copy" : spoken;
+  const idleLineKey: LineKey = hasCopied ? "copied" : "start";
+  const line = copy.lines[lineKey].replace("{email}", email);
+  const reaction = reactionOf[lineKey];
+  const highlightedChoice = lineKey === "copied" ? "copy" : lineKey;
 
   useEffect(() => {
     const scene = sceneRef.current;
@@ -116,21 +116,21 @@ export function ContactScene({ copy, email, githubUrl }: ContactSceneProps) {
     return () => window.clearInterval(timer);
   }, [line, hasBeenSeen]);
 
-  const choiceEvents = (key: ChoiceKey) => {
-    const speak = () => setSpoken(key === "copy" && hasCopied ? "copied" : key);
-    const rest = () => setSpoken(resting);
+  const choiceHandlers = (key: ChoiceKey) => {
+    const speak = () => setLineKey(key === "copy" && hasCopied ? "copied" : key);
+    const rest = () => setLineKey(idleLineKey);
     return {
       onPointerEnter: speak,
       onFocus: speak,
       onPointerLeave: rest,
       onBlur: rest,
-      "data-active": pointedChoice === key && spoken !== resting ? "" : undefined,
+      "data-active": highlightedChoice === key && lineKey !== idleLineKey ? "" : undefined,
     };
   };
 
   const copyEmail = () => {
     const showAddress = () => {
-      setSpoken("copy");
+      setLineKey("copy");
       setAnnouncement(copy.lines.copy.replace("{email}", email));
     };
     if (!navigator.clipboard) {
@@ -139,7 +139,7 @@ export function ContactScene({ copy, email, githubUrl }: ContactSceneProps) {
     }
     navigator.clipboard.writeText(email).then(() => {
       setHasCopied(true);
-      setSpoken("copied");
+      setLineKey("copied");
       setAnnouncement(copy.lines.copied);
     }, showAddress);
   };
@@ -152,7 +152,7 @@ export function ContactScene({ copy, email, githubUrl }: ContactSceneProps) {
             key={mood}
             className={styles.mood}
             data-mood={mood}
-            data-shown={mood === moodOf[spoken] || undefined}
+            data-shown={mood === moodOf[lineKey] || undefined}
           />
         ))}
         {sprites.map((sprite) => (
@@ -160,7 +160,7 @@ export function ContactScene({ copy, email, githubUrl }: ContactSceneProps) {
             key={sprite.reaction}
             className={styles.sprite}
             data-shown={sprite.reaction === reaction || undefined}
-            data-echo={spoken === "copy" || undefined}
+            data-echo={lineKey === "copy" || undefined}
           >
             <ResponsiveImage
               name={sprite.image}
@@ -209,7 +209,7 @@ export function ContactScene({ copy, email, githubUrl }: ContactSceneProps) {
           data-main=""
           data-toy="press"
           data-jelly=""
-          {...choiceEvents("email")}
+          {...choiceHandlers("email")}
         >
           {copy.sendEmail}
         </a>
@@ -220,7 +220,7 @@ export function ContactScene({ copy, email, githubUrl }: ContactSceneProps) {
             data-toy="press"
             data-jelly=""
             onClick={copyEmail}
-            {...choiceEvents("copy")}
+            {...choiceHandlers("copy")}
           >
             {copy.copyEmail}
           </button>
@@ -232,7 +232,7 @@ export function ContactScene({ copy, email, githubUrl }: ContactSceneProps) {
           rel="noopener noreferrer"
           data-toy="press"
           data-jelly=""
-          {...choiceEvents("github")}
+          {...choiceHandlers("github")}
         >
           {copy.github}
           <span className="visually-hidden">, {copy.newTabNote}</span>

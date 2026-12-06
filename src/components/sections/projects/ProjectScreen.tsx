@@ -38,7 +38,7 @@ function LinkShortener({ copy }: { copy: ScreenCopy }) {
       </div>
       <div className={styles.shortLink}>
         <b>hop301.app/konata</b>
-        <span>{copy.copy}</span>
+        <span>{copy.copyButton}</span>
       </div>
       <div className={styles.clickChart}>
         {clickBars.map((share, index) => (
@@ -46,7 +46,7 @@ function LinkShortener({ copy }: { copy: ScreenCopy }) {
         ))}
       </div>
       <p className={styles.clickTotal}>
-        <b>1.284</b> {copy.clicks}
+        <b>{copy.clickTotal}</b> {copy.clicks}
       </p>
     </div>
   );

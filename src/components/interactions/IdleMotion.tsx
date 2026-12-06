@@ -68,7 +68,7 @@ function runIdleStage(stage: HTMLElement) {
     }
   };
 
-  const wake = () => {
+  const ensureTicking = () => {
     if (!frame && isVisible) {
       frame = requestAnimationFrame(tick);
     }
@@ -77,7 +77,7 @@ function runIdleStage(stage: HTMLElement) {
   const onPointerEnter = (event: PointerEvent) => {
     if (event.pointerType === "mouse") {
       isHovered = true;
-      wake();
+      ensureTicking();
     }
   };
 
@@ -88,7 +88,7 @@ function runIdleStage(stage: HTMLElement) {
   const onPointerDown = (event: PointerEvent) => {
     if (event.target instanceof Element && event.target.closest("[data-toy]")) {
       pokedAt = performance.now();
-      wake();
+      ensureTicking();
     }
   };
 
@@ -98,7 +98,7 @@ function runIdleStage(stage: HTMLElement) {
       firstSeenAt = performance.now();
     }
     if (isVisible) {
-      wake();
+      ensureTicking();
     } else {
       cancelAnimationFrame(frame);
       frame = 0;
@@ -108,14 +108,14 @@ function runIdleStage(stage: HTMLElement) {
 
   const stopWaitingForWake = onPageWake(() => {
     wokeAt = performance.now();
-    wake();
+    ensureTicking();
   });
 
   stage.addEventListener("pointerenter", onPointerEnter);
   stage.addEventListener("pointerleave", onPointerLeave);
   stage.addEventListener("pointerdown", onPointerDown);
   observer.observe(stage);
-  wake();
+  ensureTicking();
 
   return () => {
     stopWaitingForWake();

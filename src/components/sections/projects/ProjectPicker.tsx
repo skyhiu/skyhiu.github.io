@@ -54,15 +54,15 @@ export function ProjectPicker({ projects, locale, copy }: ProjectPickerProps) {
   const slideRefs = useRef<Array<HTMLElement | null>>([]);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const cardRef = useRef<HTMLSpanElement>(null);
-  const scrollTargetRef = useRef<number | null>(null);
-  const activeRef = useRef(0);
-  const count = projects.length;
+  const pendingScrollIndexRef = useRef<number | null>(null);
+  const activeIndexRef = useRef(0);
+  const projectCount = projects.length;
 
-  const settle = (index: number) => {
-    if (activeRef.current === index) {
+  const selectProject = (index: number) => {
+    if (activeIndexRef.current === index) {
       return;
     }
-    activeRef.current = index;
+    activeIndexRef.current = index;
     setActiveIndex(index);
     setHasSwitched(true);
     if (cardRef.current) {
@@ -70,10 +70,10 @@ export function ProjectPicker({ projects, locale, copy }: ProjectPickerProps) {
     }
   };
 
-  const show = (index: number) => {
+  const scrollToProject = (index: number) => {
     const track = trackRef.current;
     const slide = slideRefs.current[index];
-    settle(index);
+    selectProject(index);
     if (!track || !slide || track.scrollWidth <= track.clientWidth) {
       return;
     }
@@ -82,7 +82,7 @@ export function ProjectPicker({ projects, locale, copy }: ProjectPickerProps) {
     if (Math.abs(track.scrollLeft - targetLeft) <= 1) {
       return;
     }
-    scrollTargetRef.current = index;
+    pendingScrollIndexRef.current = index;
     track.scrollTo({
       left: targetLeft,
       behavior: prefersReducedMotion() ? "auto" : "smooth",
@@ -101,17 +101,17 @@ export function ProjectPicker({ projects, locale, copy }: ProjectPickerProps) {
           return;
         }
         const index = slideRefs.current.indexOf(visible.target as HTMLElement);
-        const target = scrollTargetRef.current;
+        const target = pendingScrollIndexRef.current;
         if (target !== null && index !== target) {
           return;
         }
-        scrollTargetRef.current = null;
-        settle(index);
+        pendingScrollIndexRef.current = null;
+        selectProject(index);
       },
       { root: track, threshold: 0.6 },
     );
     const releaseScrollTarget = () => {
-      scrollTargetRef.current = null;
+      pendingScrollIndexRef.current = null;
     };
     slideRefs.current.forEach((slide) => slide && observer.observe(slide));
     track.addEventListener("scrollend", releaseScrollTarget);
@@ -129,15 +129,15 @@ export function ProjectPicker({ projects, locale, copy }: ProjectPickerProps) {
       event.key === "Home"
         ? 0
         : event.key === "End"
-          ? count - 1
+          ? projectCount - 1
           : step
-            ? (activeIndex + step + count) % count
+            ? (activeIndex + step + projectCount) % projectCount
             : null;
     if (target === null) {
       return;
     }
     event.preventDefault();
-    show(target);
+    scrollToProject(target);
     tabRefs.current[target]?.focus();
   };
 
@@ -250,7 +250,7 @@ export function ProjectPicker({ projects, locale, copy }: ProjectPickerProps) {
                 tabIndex={isActive ? 0 : -1}
                 className={styles.dot}
                 data-tone={project.category}
-                onClick={() => show(index)}
+                onClick={() => scrollToProject(index)}
                 onKeyDown={onTabKey}
               >
                 <ProjectScreen projectId={project.id} copy={copy.screens} className={styles.mini} />

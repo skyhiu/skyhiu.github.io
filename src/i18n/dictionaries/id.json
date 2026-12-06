@@ -37,7 +37,8 @@
     "repoLabel": "Repo",
     "newTabNote": "buka di tab baru",
     "screens": {
-      "copy": "Salin",
+      "copyButton": "Salin",
+      "clickTotal": "1.284",
       "clicks": "klik minggu ini",
       "today": "Hari ini",
       "habits": ["Baca 10 halaman", "Push commit", "Tidur jam 11"],

@@ -87,21 +87,25 @@ export function AboutSection({ locale, dictionary }: LocalizedContentProps) {
             </dt>
             <dd className={styles.answer}>
               <ol className={styles.journey}>
-                {profile.education.map((school, index) => (
-                  <li key={school.institution.id} className={styles.journeyStop}>
-                    <EmojiSticker
-                      name={journeyMarkers[index].emoji}
-                      className={classNames(styles.popSticker, styles.journeyMarker)}
-                      isPinned
-                      style={cssVariables({
-                        tilt: journeyMarkers[index].tilt,
-                        "stagger-index": index,
-                      })}
-                    />
-                    <span className={styles.journeyYears}>{school.years[locale]}</span>{" "}
-                    <span>{school.institution[locale]}</span> <span>{school.program[locale]}</span>
-                  </li>
-                ))}
+                {profile.education.map((school, index) => {
+                  const marker = journeyMarkers[index % journeyMarkers.length];
+                  return (
+                    <li key={school.institution.id} className={styles.journeyStop}>
+                      <EmojiSticker
+                        name={marker.emoji}
+                        className={classNames(styles.popSticker, styles.journeyMarker)}
+                        isPinned
+                        style={cssVariables({
+                          tilt: marker.tilt,
+                          "stagger-index": index,
+                        })}
+                      />
+                      <span className={styles.journeyYears}>{school.years[locale]}</span>{" "}
+                      <span>{school.institution[locale]}</span>{" "}
+                      <span>{school.program[locale]}</span>
+                    </li>
+                  );
+                })}
               </ol>
             </dd>
           </RevealBlock>

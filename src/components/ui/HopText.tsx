@@ -37,7 +37,7 @@ export function HopText({ words, wordClassName, playsIntro = false }: HopTextPro
         data-toy-group=""
       >
         {words.map((word, wordIndex) => (
-          <Fragment key={word.text}>
+          <Fragment key={`${wordIndex}-${word.text}`}>
             {wordIndex > 0 && " "}
             <span
               className={classNames(styles.word, wordClassName, word.className)}

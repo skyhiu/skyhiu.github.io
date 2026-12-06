@@ -54,17 +54,17 @@ function plateFrame(pose: PlatePose, slot: SlotBox, offset: number, easing?: str
 }
 
 function slidePlate(strip: HTMLElement, plate: HTMLElement, from: Edges, to: SlotBox) {
-  const number = (name: string) => readNumber(strip, name);
-  const ease = (name: string) => readToken(strip, name);
+  const readPlateNumber = (name: string) => readNumber(strip, name);
+  const readEasing = (name: string) => readToken(strip, name);
   const direction = to.left > from.left ? 1 : -1;
   const corner = parseFloat(getComputedStyle(plate).borderTopLeftRadius);
-  const lead = number("--plate-lead");
-  const squeeze = number("--plate-squeeze");
-  const wind = number("--plate-wind");
-  const bulge = number("--plate-bulge");
-  const trailShare = number("--plate-trail-share");
+  const lead = readPlateNumber("--plate-lead");
+  const squeeze = readPlateNumber("--plate-squeeze");
+  const wind = readPlateNumber("--plate-wind");
+  const bulge = readPlateNumber("--plate-bulge");
+  const trailShare = readPlateNumber("--plate-trail-share");
   const slotWidth = to.right - to.left;
-  const longest = slotWidth * number("--plate-stretch-max");
+  const longest = slotWidth * readPlateNumber("--plate-stretch-max");
   const windUp =
     direction > 0
       ? { left: from.left - wind, right: from.right - wind - squeeze }
@@ -83,7 +83,7 @@ function slidePlate(strip: HTMLElement, plate: HTMLElement, from: Edges, to: Slo
           ),
         };
   const keptShare = Math.max(
-    number("--plate-thin-min"),
+    readPlateNumber("--plate-thin-min"),
     Math.sqrt(slotWidth / (stretched.right - stretched.left)),
   );
   const caught =
@@ -93,35 +93,35 @@ function slidePlate(strip: HTMLElement, plate: HTMLElement, from: Edges, to: Slo
   const rebound = { left: to.left - bulge / 2, right: to.right + bulge / 2 };
   return plate.animate(
     [
-      plateFrame({ ...from, grow: 0, corner }, to, 0, ease("--ease-breathe")),
+      plateFrame({ ...from, grow: 0, corner }, to, 0, readEasing("--ease-breathe")),
       plateFrame(
         { ...windUp, grow: bulge, corner: corner + bulge },
         to,
-        number("--plate-wind-at"),
-        ease("--ease-breathe"),
+        readPlateNumber("--plate-wind-at"),
+        readEasing("--ease-breathe"),
       ),
       plateFrame(
         {
           ...stretched,
           grow: to.height * (keptShare - 1),
-          lift: number("--plate-arc"),
+          lift: readPlateNumber("--plate-arc"),
           round: true,
         },
         to,
-        number("--plate-stretch-at"),
-        ease("--ease-settle"),
+        readPlateNumber("--plate-stretch-at"),
+        readEasing("--ease-settle"),
       ),
       plateFrame(
         { ...caught, grow: bulge, corner: corner + bulge },
         to,
-        number("--plate-catch-at"),
-        ease("--ease-breathe"),
+        readPlateNumber("--plate-catch-at"),
+        readEasing("--ease-breathe"),
       ),
       plateFrame(
         { ...rebound, grow: -bulge / 2, corner },
         to,
-        number("--plate-rebound-at"),
-        ease("--ease-settle"),
+        readPlateNumber("--plate-rebound-at"),
+        readEasing("--ease-settle"),
       ),
       plateFrame({ ...to, grow: 0, corner }, to, 1),
     ],

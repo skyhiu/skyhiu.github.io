@@ -55,7 +55,7 @@ export function SiteNav({ label, links }: SiteNavProps) {
   const [focusedId, setFocusedId] = useState<SectionId | null>(null);
   const stripRef = useRef<HTMLElement>(null);
   const plateRef = useRef<HTMLSpanElement>(null);
-  const shownId = useRef<SectionId | null>(null);
+  const plateSectionId = useRef<SectionId | null>(null);
   const plateMotions = useRef<Animation[]>([]);
   const activeIndex = links.findIndex((link) => link.id === activeId);
 
@@ -71,10 +71,12 @@ export function SiteNav({ label, links }: SiteNavProps) {
       return;
     }
     const shouldSlide =
-      shownId.current !== null && shownId.current !== activeId && !prefersReducedMotion();
+      plateSectionId.current !== null &&
+      plateSectionId.current !== activeId &&
+      !prefersReducedMotion();
     const from = plateEdges(plate);
     const to = slotBox(strip, slot);
-    shownId.current = activeId;
+    plateSectionId.current = activeId;
     placePlate(strip, to);
     plateMotions.current.forEach((motion) => motion.cancel());
     plateMotions.current = shouldSlide ? movePlate(strip, plate, from, to) : [];
@@ -133,7 +135,7 @@ export function SiteNav({ label, links }: SiteNavProps) {
     sectionHeading(id)?.focus({ preventScroll: true });
   }
 
-  function greet(slot: HTMLElement, isCurrent: boolean) {
+  function jiggleIcon(slot: HTMLElement, isCurrent: boolean) {
     const icon = iconIn(slot);
     if (icon && !isCurrent && !prefersReducedMotion()) {
       jiggleSticker(icon);
@@ -158,7 +160,7 @@ export function SiteNav({ label, links }: SiteNavProps) {
             onPointerEnter={(event) => {
               if (event.pointerType === "mouse") {
                 setHoveredId(link.id);
-                greet(event.currentTarget, isCurrent);
+                jiggleIcon(event.currentTarget, isCurrent);
               }
             }}
             onClick={(event) => {
@@ -169,7 +171,7 @@ export function SiteNav({ label, links }: SiteNavProps) {
             onFocus={(event) => {
               if (event.currentTarget.matches(":focus-visible")) {
                 setFocusedId(link.id);
-                greet(event.currentTarget, isCurrent);
+                jiggleIcon(event.currentTarget, isCurrent);
               }
             }}
             onBlur={() => setFocusedId(null)}

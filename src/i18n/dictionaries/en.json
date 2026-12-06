@@ -37,7 +37,8 @@
     "repoLabel": "Repo",
     "newTabNote": "opens in a new tab",
     "screens": {
-      "copy": "Copy",
+      "copyButton": "Copy",
+      "clickTotal": "1,284",
       "clicks": "clicks this week",
       "today": "Today",
       "habits": ["Read 10 pages", "Push a commit", "Bed by 11"],
