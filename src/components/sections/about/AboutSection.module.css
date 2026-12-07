@@ -161,7 +161,7 @@
   --tape-nudge: var(--line);
 }
 
-@media (max-width: 63.99rem) {
+@media (max-width: 59.99rem) {
   .heading {
     flex-direction: row-reverse;
   }
@@ -413,7 +413,7 @@
   }
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 60rem) {
   .about[data-sheet] {
     padding-bottom: calc(var(--triple-line) + var(--sheet-corner-wide) + var(--quarter-line));
   }
@@ -499,13 +499,13 @@
   }
 }
 
-@media (min-width: 64rem) and (max-width: 69.99rem) {
+@media (min-width: 60rem) and (max-width: 69.99rem) {
   .intro {
     margin-top: calc(var(--line) + var(--half-line));
   }
 }
 
-@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@media (min-width: 60rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .rise {
     transition: translate var(--sheet-land-duration) var(--ease-spring) var(--sheet-content-delay);
   }

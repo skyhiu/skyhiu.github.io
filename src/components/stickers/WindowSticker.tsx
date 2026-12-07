@@ -5,7 +5,7 @@ import styles from "./WindowSticker.module.css";
 const layerWidths = [560, 1067] as const;
 const frameHeight = 1170;
 const risingLayerHeight = 1199;
-const layerSizes = "(min-width: 64rem) 36rem, 100vw";
+const layerSizes = "(min-width: 60rem) 36rem, 100vw";
 
 interface WindowStickerProps {
   alt: string;

@@ -66,7 +66,7 @@
   }
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 60rem) {
   .footer {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--wide-gutter);

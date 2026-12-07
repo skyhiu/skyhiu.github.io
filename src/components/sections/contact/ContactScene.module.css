@@ -331,7 +331,7 @@
   }
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 60rem) {
   .scene {
     --mood-focus: var(--mood-focus-wide);
     --mood-ray-reach: var(--mood-ray-reach-wide);
@@ -395,7 +395,7 @@
   box-shadow: inset 0 0 0 100vmax var(--ink-soft);
 }
 
-@media (min-width: 37.5rem) and (max-width: 63.99rem) {
+@media (min-width: 37.5rem) and (max-width: 59.99rem) {
   .choices {
     grid-auto-columns: minmax(0, 1fr);
     grid-auto-flow: column;

@@ -13,7 +13,7 @@
   overflow-x: clip;
 }
 
-@media (max-width: 63.99rem) {
+@media (max-width: 59.99rem) {
   .projects[data-sheet] {
     grid-template-rows: auto minmax(0, 1fr);
     align-content: stretch;
@@ -27,13 +27,13 @@
   }
 }
 
-@media (max-width: 63.99rem) and (max-height: 40rem) {
+@media (max-width: 59.99rem) and (max-height: 40rem) {
   .projects[data-sheet] {
     padding-top: calc(var(--line) + var(--seam-rise));
   }
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 60rem) {
   .projects {
     --seam-rise: var(--double-line);
   }

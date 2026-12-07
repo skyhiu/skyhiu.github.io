@@ -149,7 +149,7 @@ export function ProjectPicker({ projects, locale, copy }: ProjectPickerProps) {
           widths={[320, 640]}
           width={640}
           height={788}
-          sizes="(min-width: 64rem) 24vw, 34vw"
+          sizes="(min-width: 60rem) 24vw, 34vw"
           alt=""
           className={styles.chibi}
         />

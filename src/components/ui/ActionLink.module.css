@@ -48,7 +48,7 @@
   }
 }
 
-@media (max-width: 63.99rem) and (max-height: 49.99rem) {
+@media (max-width: 59.99rem) and (max-height: 49.99rem) {
   .link {
     min-height: var(--cta-height-short);
     padding-inline: var(--cta-pad-short);
@@ -57,7 +57,7 @@
   }
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 60rem) {
   .link {
     min-height: var(--cta-height-wide);
     padding-inline: var(--cta-pad-wide);

@@ -23,7 +23,7 @@
   }
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 60rem) {
   [data-sheet] {
     margin-top: calc(var(--sheet-corner-wide) * -1);
     border-radius: var(--sheet-corner-wide) var(--sheet-corner-wide) 0 0;

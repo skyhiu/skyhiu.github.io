@@ -167,7 +167,7 @@ export function ContactScene({ copy, email, githubUrl }: ContactSceneProps) {
               widths={sprite.widths}
               width={sprite.width}
               height={sprite.height}
-              sizes="(min-width: 64rem) 30rem, 18rem"
+              sizes="(min-width: 60rem) 30rem, 18rem"
               alt=""
               className={styles.spriteImage}
             />

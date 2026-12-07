@@ -85,7 +85,7 @@ scripts/                 Design rule checker used by `npm run check:design`
 - **Server first, client where needed.** Sections render as static HTML. Only parts that react to the user (navigation, project picker, contact scene, theme switch) are client components.
 - **Motion is progressive.** Intro animations are plain CSS so they play before JavaScript loads. Interactive motion uses the Web Animations API and is skipped when reduced motion is preferred.
 - **Works without JavaScript.** Content is visible in the static HTML, and only blocks below the fold are hidden for their reveal once the app is running. Controls that need JavaScript (theme switch, copy email, project dots) render after hydration, so a slow or failed bundle never leaves dead buttons or a frozen page.
-- **Three layouts.** Phones get a single column, tablets (600 to 1023 px) keep that column with wider edges, a centred dock, and roomier sections, and desktops (1024 px and up) switch to a 12 column grid.
+- **Three layouts.** Phones get a single column, tablets (600 to 959 px) keep that column with wider edges, a centred dock, and roomier sections, and desktops (960 px and up) switch to a 12 column grid.
 
 ## Deployment
 

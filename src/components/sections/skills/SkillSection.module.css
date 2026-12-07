@@ -137,7 +137,7 @@
 
 .proud {
   z-index: 2;
-  right: calc(var(--half-line) * -1);
+  right: 0;
   bottom: calc(var(--double-line) * -1);
   --place-turn: 4deg;
   width: 22%;
@@ -182,19 +182,19 @@
 }
 
 .pencil {
-  --decor-size: var(--double-line);
-  --place-turn: 45deg;
-  bottom: calc(var(--quarter-line) * -1);
+  --decor-size: var(--triple-line);
+  --place-turn: 20deg;
+  bottom: calc(var(--half-line) * -1 - var(--quarter-line));
   left: var(--line);
 }
 
-@media (min-width: 37.5rem) and (max-width: 63.99rem) {
+@media (min-width: 37.5rem) and (max-width: 59.99rem) {
   .lessons {
     grid-template-columns: repeat(3, max-content);
   }
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 60rem) {
   .skills {
     --board-edge: max(var(--wide-margin), (100% - var(--container)) / 2);
     --board-pad: var(--double-line);
@@ -281,6 +281,7 @@
 
   .pencil {
     --decor-size: calc(var(--line) + var(--double-line));
+    --place-turn: 45deg;
     bottom: calc(var(--half-line) * -1 - var(--quarter-line));
     left: var(--double-line);
   }

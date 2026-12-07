@@ -44,7 +44,7 @@ export function AboutSection({ locale, dictionary }: LocalizedContentProps) {
                   widths={[640, 1249]}
                   width={1249}
                   height={1260}
-                  sizes="(min-width: 64rem) 50vw, 100vw"
+                  sizes="(min-width: 60rem) 50vw, 100vw"
                   alt=""
                   className={styles.figureImage}
                 />

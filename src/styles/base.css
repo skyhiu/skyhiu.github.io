@@ -112,7 +112,7 @@ button {
   }
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 60rem) {
   html {
     scroll-padding-block-start: var(--strip-reserve-wide);
     scroll-padding-block-end: 0;

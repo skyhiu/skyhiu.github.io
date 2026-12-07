@@ -30,7 +30,7 @@ export function SkillSection({ locale, dictionary }: LocalizedContentProps) {
           widths={[160, 384]}
           width={384}
           height={565}
-          sizes="(min-width: 64rem) 1px, 6rem"
+          sizes="(min-width: 60rem) 1px, 6rem"
           alt=""
           className={styles.surprised}
           toy="squish"
@@ -40,7 +40,7 @@ export function SkillSection({ locale, dictionary }: LocalizedContentProps) {
           widths={[120, 288]}
           width={288}
           height={512}
-          sizes="(min-width: 64rem) 1px, 6rem"
+          sizes="(min-width: 60rem) 1px, 6rem"
           alt=""
           className={styles.proud}
           toy="squish"
@@ -51,7 +51,7 @@ export function SkillSection({ locale, dictionary }: LocalizedContentProps) {
             widths={[480, 914]}
             width={914}
             height={1362}
-            sizes="(min-width: 64rem) 32rem, 1px"
+            sizes="(min-width: 60rem) 32rem, 1px"
             alt=""
             className={styles.thinker}
             toy="squish"

@@ -40,7 +40,7 @@
   }
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 60rem) {
   :where(.section) {
     padding: var(--quadruple-line) max(var(--wide-margin), (100% - var(--container)) / 2)
       calc(var(--quadruple-line) + var(--sheet-corner-wide));

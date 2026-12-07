@@ -176,7 +176,7 @@
   --rise-start: 95%;
   --rise-overshoot: -3%;
   --rise-settle: 1%;
-  --hero-min-height: 40rem;
+  --hero-min-height: 34rem;
 
   --strip-inset: 0.5rem;
   --strip-height: 4.5rem;
@@ -401,7 +401,7 @@
   --next-bob-duration: 900ms;
 }
 
-@media (min-width: 37.5rem) and (max-width: 63.99rem) {
+@media (min-width: 37.5rem) and (max-width: 59.99rem) {
   :root {
     --page-edge: 2rem;
   }
