@@ -1,3 +1,4 @@
+import { cssVariables } from "@/lib/css";
 import styles from "./WaveLetters.module.css";
 
 interface WavePart {
@@ -7,11 +8,21 @@ interface WavePart {
 
 interface WaveLettersProps {
   parts: readonly WavePart[];
+  firstLetterIndex?: number;
 }
 
-const nonBreakingSpace = "\u00a0";
+const nonBreakingSpace = " ";
 
-export function WaveLetters({ parts }: WaveLettersProps) {
+function partStartIndexes(parts: readonly WavePart[], firstLetterIndex: number): number[] {
+  return parts.map(
+    (_, partIndex) =>
+      firstLetterIndex +
+      parts.slice(0, partIndex).reduce((total, part) => total + [...part.text].length, 0),
+  );
+}
+
+export function WaveLetters({ parts, firstLetterIndex }: WaveLettersProps) {
+  const startIndexes = partStartIndexes(parts, firstLetterIndex ?? 0);
   return (
     <>
       <span className="visually-hidden">{parts.map((part) => part.text).join("")}</span>
@@ -19,7 +30,16 @@ export function WaveLetters({ parts }: WaveLettersProps) {
         {parts.map((part, partIndex) => (
           <span key={partIndex} className={part.className}>
             {[...part.text].map((letter, letterIndex) => (
-              <span key={letterIndex} className={styles.letter} data-wave-letter="">
+              <span
+                key={letterIndex}
+                className={styles.letter}
+                style={
+                  firstLetterIndex === undefined
+                    ? undefined
+                    : cssVariables({ "letter-index": startIndexes[partIndex] + letterIndex })
+                }
+                data-wave-letter=""
+              >
                 {letter === " " ? nonBreakingSpace : letter}
               </span>
             ))}

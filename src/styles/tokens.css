@@ -56,9 +56,11 @@
   --hero-name-max: 5rem;
   --hero-name-max-short: 3.5rem;
   --hero-name-max-tablet: 7.5rem;
-  --hero-role-max: 2rem;
-  --hero-role-max-short: 1.5rem;
-  --hero-role-max-tablet: 3rem;
+  --hero-role-max: 2.5rem;
+  --hero-role-max-short: 1.75rem;
+  --hero-role-max-tablet: 3.5rem;
+  --hero-role-width-share: 0.83;
+  --hero-level-ratio: 1.75;
   --hero-name-fill-wide: 0.94;
   --hero-role-share-wide: 0.4;
   --hero-name-stack-wide: calc(var(--leading-display-tight) * 2 + var(--leading-display) / 2);
@@ -166,6 +168,10 @@
   --photo-tilt: -6deg;
   --photo-inset: 0.75rem;
   --art-top: -0.0521;
+  --art-top-crowned: -0.12;
+  --art-gap-below: 2.25rem;
+  --art-gap-below-tall: 3rem;
+  --cta-gap-tablet: 2.25rem;
   --art-shift: 0.54%;
   --frame-bottom: 1.1451;
   --frame-overhang-x: -5.46%;
@@ -252,6 +258,7 @@
   --intro-rise-duration: 500ms;
   --intro-letter-step: 25ms;
   --intro-letter-duration: 280ms;
+  --intro-name-step: 20ms;
   --intro-pair-delay: 300ms;
   --intro-pair-duration: 280ms;
   --intro-pair-rise: 0.75rem;

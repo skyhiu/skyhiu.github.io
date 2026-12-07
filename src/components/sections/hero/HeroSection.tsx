@@ -9,7 +9,7 @@ import { inkOffsetOf } from "@/lib/ink-offsets";
 import type { LocalizedContentProps } from "@/i18n/dictionaries";
 import styles from "./HeroSection.module.css";
 
-type Breakpoint = "compact" | "wide";
+type Breakpoint = "compact" | "wide" | "tall" | "tablet";
 
 interface SpotPlacement {
   x: number;
@@ -21,12 +21,18 @@ interface PhotoSpot extends SpotPlacement {
   id: string;
 }
 
+interface TabletPlacement {
+  x: number;
+  y: number;
+}
+
 interface TiltedSpot extends PhotoSpot {
   tilt: number;
+  tablet?: TabletPlacement;
 }
 
 interface BreakpointSpot extends TiltedSpot {
-  onlyOn?: Breakpoint;
+  shownOn?: readonly Breakpoint[];
 }
 
 interface PhotoStickerSpot extends BreakpointSpot {
@@ -54,42 +60,69 @@ const photoStickerSpots: readonly PhotoStickerSpot[] = [
     emoji: "cornet",
     x: 0.24,
     y: 0.06,
+    tablet: { x: 0.16, y: 0.05 },
     size: 0.17,
     tilt: 14,
-    onlyOn: "compact",
+    shownOn: ["compact"],
   },
-  { id: "wide-cornet", emoji: "cornet", x: 0.14, y: 0.065, size: 0.19, tilt: 14, onlyOn: "wide" },
+  {
+    id: "wide-cornet",
+    emoji: "cornet",
+    x: 0.14,
+    y: 0.065,
+    size: 0.19,
+    tilt: 14,
+    shownOn: ["wide"],
+  },
   {
     id: "compact-sparkles",
     emoji: "sparkles",
-    x: 0.125,
-    y: 0.27,
+    x: 0.11,
+    y: 0.24,
+    tablet: { x: -0.055, y: 0.2 },
     size: 0.13,
     tilt: 12,
-    onlyOn: "compact",
+    shownOn: ["compact"],
   },
-  { id: "crown-heart", emoji: "heart", x: 0.68, y: -0.03, size: 0.12, tilt: 12, onlyOn: "wide" },
-  { id: "large-star", emoji: "star", x: 0.86, y: 0.08, size: 0.18, tilt: -10 },
-  { id: "small-star", emoji: "star", x: 0.862, y: 0.695, size: 0.11, tilt: 14 },
+  {
+    id: "crown-heart",
+    emoji: "heart",
+    x: 0.68,
+    y: -0.03,
+    size: 0.12,
+    tilt: 12,
+    shownOn: ["wide", "tall"],
+  },
+  {
+    id: "large-star",
+    emoji: "star",
+    x: 0.86,
+    y: 0.08,
+    tablet: { x: 0.95, y: 0.06 },
+    size: 0.18,
+    tilt: -10,
+  },
+  { id: "small-star", emoji: "star", x: 0.92, y: 0.695, size: 0.11, tilt: 14 },
   {
     id: "wide-sparkles",
     emoji: "sparkles",
     x: 0.03,
     y: 0.92,
+    tablet: { x: 1.07, y: 0.55 },
     size: 0.15,
     tilt: -12,
-    onlyOn: "wide",
+    shownOn: ["wide", "tablet"],
   },
 ];
 
 const cornerWashiSpots: readonly BreakpointSpot[] = [
-  { id: "compact-washi", x: 0.83, y: 0.965, size: 0.2, tilt: -50, onlyOn: "compact" },
-  { id: "wide-washi", x: 0.9, y: 0.965, size: 0.26, tilt: -38, onlyOn: "wide" },
+  { id: "compact-washi", x: 0.83, y: 0.965, size: 0.2, tilt: -50, shownOn: ["compact"] },
+  { id: "wide-washi", x: 0.9, y: 0.965, size: 0.26, tilt: -38, shownOn: ["wide"] },
 ];
 
 const fingertipEmphasis = {
   x: 0.047,
-  y: 0.4,
+  y: 0.385,
   size: 0.16,
   wideSize: 0.22,
 };
@@ -112,8 +145,16 @@ function spotVariables({ x, y, size }: SpotPlacement, index: number) {
   return { "spot-x": x, "spot-y": y, "spot-size": size, "stagger-index": index };
 }
 
-function tiltedSpotVariables(spot: TiltedSpot, index: number) {
-  return { ...spotVariables(spot, index), "spot-tilt": spot.tilt };
+function tiltedSpotVariables(spot: TiltedSpot, index: number): Record<string, number> {
+  const variables: Record<string, number> = {
+    ...spotVariables(spot, index),
+    "spot-tilt": spot.tilt,
+  };
+  if (spot.tablet) {
+    variables["spot-x-tablet"] = spot.tablet.x;
+    variables["spot-y-tablet"] = spot.tablet.y;
+  }
+  return variables;
 }
 
 function inkOffsetVariables(text: string) {
@@ -123,7 +164,13 @@ function inkOffsetVariables(text: string) {
 const breakpointClass: Record<Breakpoint, string | undefined> = {
   compact: styles.compactOnly,
   wide: styles.wideOnly,
+  tall: styles.tallOnly,
+  tablet: styles.tabletOnly,
 };
+
+function breakpointClasses(spot: BreakpointSpot) {
+  return (spot.shownOn ?? []).map((breakpoint) => breakpointClass[breakpoint]);
+}
 
 export function HeroSection({ locale, dictionary }: LocalizedContentProps) {
   const copy = dictionary.hero;
@@ -144,10 +191,11 @@ export function HeroSection({ locale, dictionary }: LocalizedContentProps) {
         <h1 id="home-heading" tabIndex={-1} className={styles.introduction}>
           <span className={classNames(styles.line, styles.nameLine)} data-wave="press">
             <span className={styles.phrase} style={inkOffsetVariables(copy.greeting)}>
-              <WaveLetters parts={[{ text: copy.greeting }]} />
+              <WaveLetters parts={[{ text: copy.greeting }]} firstLetterIndex={0} />
             </span>{" "}
             <span className={styles.phrase} style={inkOffsetVariables(copy.introLead)}>
               <WaveLetters
+                firstLetterIndex={[...copy.greeting].length + 1}
                 parts={[
                   { text: `${copy.introLead} ` },
                   { text: profile.nickname, className: styles.warm },
@@ -207,14 +255,14 @@ export function HeroSection({ locale, dictionary }: LocalizedContentProps) {
             <EmojiSticker
               key={spot.id}
               name={spot.emoji}
-              className={classNames(styles.spot, spot.onlyOn && breakpointClass[spot.onlyOn])}
+              className={classNames(styles.spot, ...breakpointClasses(spot))}
               style={cssVariables(tiltedSpotVariables(spot, index))}
             />
           ))}
           {cornerWashiSpots.map((spot) => (
             <span
               key={spot.id}
-              className={classNames(styles.washi, spot.onlyOn && breakpointClass[spot.onlyOn])}
+              className={classNames(styles.washi, ...breakpointClasses(spot))}
               style={cssVariables(tiltedSpotVariables(spot, photoStickerSpots.length))}
               aria-hidden="true"
             >

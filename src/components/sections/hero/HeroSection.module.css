@@ -1,6 +1,11 @@
 .hero {
   --name-size: min(var(--hero-name-max), 100cqi / var(--name-line-em));
-  --role-size: min(var(--hero-role-max), 100cqi / var(--role-em));
+  --role-max: var(--hero-role-max);
+  --role-size: min(
+    var(--role-max),
+    var(--name-size) / var(--hero-level-ratio),
+    var(--name-size) * var(--name-line-em) * var(--hero-role-width-share) / var(--role-em)
+  );
   position: relative;
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto auto;
@@ -68,12 +73,13 @@
 }
 
 .photo {
+  --art-room-least: var(--art-gap-below);
   --photo-width: min(
     (100cqi - var(--photo-inset) * 2) / var(--photo-span),
-    (100cqb - var(--half-line) - var(--line)) / (var(--frame-bottom) - var(--art-top))
+    (100cqb - var(--half-line) - var(--art-room-least)) / (var(--frame-bottom) - var(--art-top))
   );
   --art-room-below: max(
-    var(--line),
+    var(--art-room-least),
     round(
       down,
       (100cqb - (var(--frame-bottom) - var(--art-top)) * var(--photo-width)) / 2,
@@ -121,7 +127,9 @@
   pointer-events: none;
 }
 
-.photo .wideOnly {
+.photo .wideOnly,
+.photo .tallOnly,
+.photo .tabletOnly {
   display: none;
 }
 
@@ -162,18 +170,42 @@
 @media (max-height: 49.99rem) {
   .hero {
     --name-size: min(var(--hero-name-max-short), 100cqi / var(--name-line-em));
-    --role-size: min(var(--hero-role-max-short), 100cqi / var(--role-em));
+    --role-max: var(--hero-role-max-short);
+  }
+}
+
+@media (max-width: 37.49rem) and (min-height: 50rem) {
+  .photo {
+    --art-top: var(--art-top-crowned);
+    --art-room-least: var(--art-gap-below-tall);
+  }
+
+  .photo .tallOnly {
+    display: block;
   }
 }
 
 @media (min-width: 37.5rem) and (max-width: 59.99rem) and (min-height: 40rem) {
   .hero {
     --name-size: min(var(--hero-name-max-tablet), 100cqi / var(--name-line-em));
-    --role-size: min(var(--hero-role-max-tablet), 100cqi / var(--role-em));
+    --role-max: var(--hero-role-max-tablet);
+  }
+
+  .spot {
+    top: calc(var(--spot-y-tablet, var(--spot-y)) * 100%);
+    left: calc(var(--spot-x-tablet, var(--spot-x)) * 100%);
+  }
+
+  .photo {
+    --art-room-least: var(--art-gap-below-tall);
+  }
+
+  .photo .tabletOnly {
+    display: block;
   }
 
   .ctaSlot {
-    margin-top: var(--double-line);
+    margin-top: var(--cta-gap-tablet);
   }
 }
 
@@ -188,7 +220,7 @@
     max-width: calc(var(--container) + var(--wide-margin) * 2);
     margin-inline: auto;
     padding: var(--strip-reserve-wide) var(--wide-margin)
-      calc(var(--double-line) + var(--sheet-corner-wide) + var(--sheet-overlap-wide));
+      calc(var(--double-line) + var(--sheet-overlap-wide));
     container-type: normal;
     overflow: visible;
   }
@@ -197,8 +229,8 @@
     --name-size: min(
       100cqi * var(--hero-name-fill-wide) / var(--widest-name-em),
       (
-          100svh - var(--strip-reserve-wide) - var(--sheet-corner-wide) - var(--double-line) * 2 -
-            var(--half-line) - var(--cta-height-wide)
+          100svh - var(--strip-reserve-wide) - var(--double-line) * 2 - var(--half-line) -
+            var(--cta-height-wide)
         ) /
         var(--hero-name-stack-wide)
     );
@@ -249,8 +281,8 @@
   .photo {
     --photo-width: min(
       100% - var(--wide-gutter),
-      (100svh - var(--strip-reserve-wide) - var(--sheet-corner-wide) - var(--double-line)) *
-        var(--photo-height-share) / var(--photo-reach)
+      (100svh - var(--strip-reserve-wide) - var(--double-line)) * var(--photo-height-share) /
+        var(--photo-reach)
     );
     position: relative;
     top: auto;
@@ -300,6 +332,13 @@
   }
 }
 
+@keyframes letter-drop {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--letter-drop) * -1);
+  }
+}
+
 @keyframes rise-in {
   from {
     opacity: 0;
@@ -342,7 +381,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .introduction {
+  .nameLine [data-wave-letter] {
+    animation: letter-drop var(--intro-letter-duration) var(--ease-settle) backwards;
+    animation-delay: calc(var(--letter-index) * var(--intro-name-step));
+  }
+
+  .roleLine {
     animation: rise-in var(--intro-pair-duration) var(--ease-settle) var(--intro-pair-delay)
       backwards;
   }
