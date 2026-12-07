@@ -23,7 +23,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  .intro .letter,
   [data-reveal="shown"] .letter {
     animation: letter-drop var(--intro-letter-duration) var(--ease-settle) backwards;
     animation-delay: calc(

@@ -1,14 +1,9 @@
 .hero {
-  --greeting-size: min(var(--hero-greeting-max), 100cqi / var(--greeting-line-em));
-  --pair-size: min(var(--hero-pair-max), 100cqi / var(--pair-em));
-  --greeting-stack: calc(
-    var(--greeting-lines) * var(--leading-display-tight) + var(--greeting-cap-room) + 2 *
-      var(--leading-display) * var(--greeting-word-em) / var(--pair-em)
-  );
-  --hop-height: var(--hop-height-greeting);
+  --name-size: min(var(--hero-name-max), 100cqi / var(--name-line-em));
+  --role-size: min(var(--hero-role-max), 100cqi / var(--role-em));
   position: relative;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  grid-template-rows: minmax(0, 1fr) auto auto;
   justify-items: center;
   height: calc(100svh + var(--sheet-overlap));
   min-height: calc(var(--hero-min-height) + var(--sheet-overlap));
@@ -22,31 +17,31 @@
   display: contents;
 }
 
-.greeting,
 .introduction {
   position: relative;
   z-index: 3;
-  font-family: var(--font-display);
-  font-weight: 900;
-  line-height: var(--leading-display);
-  text-align: center;
-}
-
-.greeting {
-  grid-row: 1;
-  font-size: var(--greeting-size);
-}
-
-.introduction {
-  grid-row: 3;
+  grid-row: 2;
   display: grid;
   justify-items: center;
-  font-size: var(--pair-size);
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-align: center;
 }
 
 .line {
   white-space: nowrap;
   cursor: default;
+}
+
+.nameLine {
+  font-size: var(--name-size);
+  line-height: var(--leading-display-tight);
+}
+
+.roleLine {
+  margin-top: var(--half-line);
+  font-size: var(--role-size);
+  line-height: var(--leading-display);
 }
 
 .warm {
@@ -60,13 +55,13 @@
 .ctaSlot {
   position: relative;
   z-index: 4;
-  grid-row: 4;
+  grid-row: 3;
   margin-top: var(--line);
 }
 
 .stage {
   position: relative;
-  grid-row: 2;
+  grid-row: 1;
   justify-self: stretch;
   margin-inline: calc(var(--page-edge) * -1);
   container-type: size;
@@ -166,15 +161,19 @@
 
 @media (max-height: 49.99rem) {
   .hero {
-    --greeting-size: min(var(--hero-greeting-max-short), 100cqi / var(--greeting-line-em));
-    --pair-size: min(var(--hero-pair-max-short), 100cqi / var(--pair-em));
+    --name-size: min(var(--hero-name-max-short), 100cqi / var(--name-line-em));
+    --role-size: min(var(--hero-role-max-short), 100cqi / var(--role-em));
   }
 }
 
 @media (min-width: 37.5rem) and (max-width: 59.99rem) and (min-height: 40rem) {
   .hero {
-    --greeting-size: min(var(--hero-greeting-max-tablet), 100cqi / var(--greeting-line-em));
-    --pair-size: min(var(--hero-pair-max-tablet), 100cqi / var(--pair-em));
+    --name-size: min(var(--hero-name-max-tablet), 100cqi / var(--name-line-em));
+    --role-size: min(var(--hero-role-max-tablet), 100cqi / var(--role-em));
+  }
+
+  .ctaSlot {
+    margin-top: var(--double-line);
   }
 }
 
@@ -195,55 +194,46 @@
   }
 
   .copy {
-    --greeting-size: min(
-      100cqi / var(--greeting-word-em),
+    --name-size: min(
+      100cqi * var(--hero-name-fill-wide) / var(--widest-name-em),
       (
           100svh - var(--strip-reserve-wide) - var(--sheet-corner-wide) - var(--double-line) * 2 -
-            var(--line) - var(--cta-height-wide)
+            var(--half-line) - var(--cta-height-wide)
         ) /
-        var(--greeting-stack)
+        var(--hero-name-stack-wide)
     );
-    --pair-size: min(
-      var(--hero-pair-max-wide),
-      var(--greeting-size) * var(--greeting-word-em) / var(--pair-em)
+    --role-size: min(
+      var(--name-size) * var(--hero-role-share-wide),
+      100cqi * var(--hero-name-fill-wide) / var(--role-em)
     );
     position: relative;
     z-index: 3;
     display: grid;
     justify-items: start;
-    align-self: end;
+    align-self: center;
     grid-column: 1 / span 6;
     grid-row: 1;
     container-type: inline-size;
   }
 
-  .greeting,
   .introduction {
     grid-row: auto;
+    justify-items: start;
     text-align: start;
   }
 
-  .greeting {
-    margin-bottom: var(--double-line);
-    padding-top: calc(var(--greeting-cap-room) * var(--em-unit));
-    line-height: var(--leading-display-tight);
-  }
-
-  .greetingWord {
+  .phrase {
     display: block;
     margin-inline-start: calc(var(--ink-offset) * var(--em-unit));
   }
 
-  .introduction {
-    justify-items: start;
-  }
-
-  .line {
+  .roleLine {
     margin-inline-start: calc(var(--ink-offset) * var(--em-unit));
   }
 
   .ctaSlot {
     grid-row: auto;
+    margin-top: var(--double-line);
   }
 
   .stage {

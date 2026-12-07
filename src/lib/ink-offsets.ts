@@ -2,6 +2,7 @@ const inkOffsetByFirstLetter: Readonly<Record<string, number>> = {
   A: 0.01,
   C: -0.02,
   D: -0.03,
+  H: -0.03,
   I: -0.03,
   K: -0.03,
   M: -0.02,

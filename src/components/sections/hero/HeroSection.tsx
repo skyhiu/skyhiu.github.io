@@ -1,7 +1,6 @@
 import { EmojiSticker, type EmojiName } from "@/components/stickers/EmojiSticker";
 import { WindowSticker } from "@/components/stickers/WindowSticker";
 import { ActionLink } from "@/components/ui/ActionLink";
-import { HopText } from "@/components/ui/HopText";
 import { WaveLetters } from "@/components/ui/WaveLetters";
 import { profile } from "@/content/profile";
 import type { Locale } from "@/i18n/locales";
@@ -34,19 +33,20 @@ interface PhotoStickerSpot extends BreakpointSpot {
   emoji: EmojiName;
 }
 
-interface GreetingMetrics {
-  lineEm: number;
-  wordEm: number;
-  lines: number;
-  pairEm: number;
+interface IntroductionMetrics {
+  nameLineEm: number;
+  nameWideEm: number;
+  roleEm: number;
 }
 
-const greetingMetrics: Readonly<Record<Locale, GreetingMetrics>> = {
-  id: { lineEm: 5.38, wordEm: 2.669, lines: 2, pairEm: 9.087 },
-  en: { lineEm: 5.691, wordEm: 2.998, lines: 2, pairEm: 6.885 },
+const introductionMetrics: Readonly<Record<Locale, IntroductionMetrics>> = {
+  id: { nameLineEm: 5.181, nameWideEm: 3.359, roleEm: 9.087 },
+  en: { nameLineEm: 5.853, nameWideEm: 2.873, roleEm: 6.885 },
 };
 
-const greetingWordTones = [styles.warm, styles.cool] as const;
+const widestNameEm = Math.max(
+  ...Object.values(introductionMetrics).map((metrics) => metrics.nameWideEm),
+);
 
 const photoStickerSpots: readonly PhotoStickerSpot[] = [
   {
@@ -59,17 +59,25 @@ const photoStickerSpots: readonly PhotoStickerSpot[] = [
     onlyOn: "compact",
   },
   { id: "wide-cornet", emoji: "cornet", x: 0.14, y: 0.065, size: 0.19, tilt: 14, onlyOn: "wide" },
-  { id: "sparkles", emoji: "sparkles", x: 0.125, y: 0.27, size: 0.13, tilt: 12, onlyOn: "compact" },
+  {
+    id: "compact-sparkles",
+    emoji: "sparkles",
+    x: 0.125,
+    y: 0.27,
+    size: 0.13,
+    tilt: 12,
+    onlyOn: "compact",
+  },
   { id: "crown-heart", emoji: "heart", x: 0.68, y: -0.03, size: 0.12, tilt: 12, onlyOn: "wide" },
   { id: "large-star", emoji: "star", x: 0.86, y: 0.08, size: 0.18, tilt: -10 },
   { id: "small-star", emoji: "star", x: 0.862, y: 0.695, size: 0.11, tilt: 14 },
   {
-    id: "controller",
-    emoji: "controller",
-    x: 0.02,
+    id: "wide-sparkles",
+    emoji: "sparkles",
+    x: 0.03,
     y: 0.92,
-    size: 0.17,
-    tilt: -16,
+    size: 0.15,
+    tilt: -12,
     onlyOn: "wide",
   },
 ];
@@ -119,11 +127,7 @@ const breakpointClass: Record<Breakpoint, string | undefined> = {
 
 export function HeroSection({ locale, dictionary }: LocalizedContentProps) {
   const copy = dictionary.hero;
-  const metrics = greetingMetrics[locale];
-  const greetingWords = copy.greeting.map((text, index) => ({
-    text,
-    className: greetingWordTones[index],
-  }));
+  const metrics = introductionMetrics[locale];
   return (
     <section
       id="home"
@@ -131,32 +135,29 @@ export function HeroSection({ locale, dictionary }: LocalizedContentProps) {
       className={styles.hero}
       data-idle-stage=""
       style={cssVariables({
-        "greeting-line-em": metrics.lineEm,
-        "greeting-word-em": metrics.wordEm,
-        "greeting-lines": metrics.lines,
-        "pair-em": metrics.pairEm,
+        "name-line-em": metrics.nameLineEm,
+        "widest-name-em": widestNameEm,
+        "role-em": metrics.roleEm,
       })}
     >
       <div className={styles.copy}>
-        <p className={styles.greeting}>
-          <HopText words={greetingWords} wordClassName={styles.greetingWord} playsIntro />
-        </p>
         <h1 id="home-heading" tabIndex={-1} className={styles.introduction}>
-          <span
-            className={styles.line}
-            style={inkOffsetVariables(copy.introLead)}
-            data-wave="press"
-          >
-            <WaveLetters
-              parts={[
-                { text: `${copy.introLead} ` },
-                { text: profile.nickname, className: styles.warm },
-                { text: "." },
-              ]}
-            />
+          <span className={classNames(styles.line, styles.nameLine)} data-wave="press">
+            <span className={styles.phrase} style={inkOffsetVariables(copy.greeting)}>
+              <WaveLetters parts={[{ text: copy.greeting }]} />
+            </span>{" "}
+            <span className={styles.phrase} style={inkOffsetVariables(copy.introLead)}>
+              <WaveLetters
+                parts={[
+                  { text: `${copy.introLead} ` },
+                  { text: profile.nickname, className: styles.warm },
+                  { text: "." },
+                ]}
+              />
+            </span>
           </span>{" "}
           <span
-            className={styles.line}
+            className={classNames(styles.line, styles.roleLine)}
             style={inkOffsetVariables(copy.titleLead)}
             data-wave="press"
           >

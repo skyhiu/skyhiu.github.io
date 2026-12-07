@@ -14,7 +14,7 @@
     "contact": "Kontak"
   },
   "hero": {
-    "greeting": ["Selamat", "Datang!"],
+    "greeting": "Halo!",
     "introLead": "Saya",
     "titleLead": "Seorang",
     "titleKey": "Software Engineer",

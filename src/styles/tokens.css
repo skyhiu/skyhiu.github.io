@@ -53,18 +53,19 @@
   --leading-display-tight: 0.9;
   --tracking-caps: 0.04em;
 
-  --hero-greeting-max: 4rem;
-  --hero-greeting-max-short: 2.75rem;
-  --hero-pair-max: 2.25rem;
-  --hero-pair-max-short: 1.875rem;
-  --hero-pair-max-wide: 4.5rem;
-  --hero-greeting-max-tablet: 5.5rem;
-  --hero-pair-max-tablet: 2.75rem;
+  --hero-name-max: 5rem;
+  --hero-name-max-short: 3.5rem;
+  --hero-name-max-tablet: 7.5rem;
+  --hero-role-max: 2rem;
+  --hero-role-max-short: 1.5rem;
+  --hero-role-max-tablet: 3rem;
+  --hero-name-fill-wide: 0.94;
+  --hero-role-share-wide: 0.4;
+  --hero-name-stack-wide: calc(var(--leading-display-tight) * 2 + var(--leading-display) / 2);
   --greeting-cap-room: 0.12;
   --sign-off-max: 4rem;
   --sign-off-max-wide: 7.5rem;
 
-  --hop-height-greeting: -0.12em;
   --hop-height-section: -0.08em;
   --letter-drop: 0.6em;
   --letter-hover-hop: -0.12em;
@@ -90,13 +91,13 @@
 
   --cta-height: 3.5rem;
   --cta-height-short: 3rem;
-  --cta-height-wide: 4.5rem;
+  --cta-height-wide: 5rem;
   --text-cta: 1.625rem;
   --text-cta-short: 1.375rem;
-  --text-cta-wide: 2rem;
+  --text-cta-wide: 2.5rem;
   --cta-pad: 1.75rem;
   --cta-pad-short: 1.5rem;
-  --cta-pad-wide: 2.25rem;
+  --cta-pad-wide: 2.5rem;
 
   --heading-sticker: 3rem;
   --heading-sticker-wide: 4.5rem;
@@ -184,7 +185,9 @@
   --strip-height-wide: 4rem;
   --strip-pad-block: 0.25rem;
   --strip-pad-inline: 0.625rem;
-  --strip-pad-wide: 0.375rem 1rem 0.375rem 0.5rem;
+  --strip-pad-start-wide: 0.5rem;
+  --strip-pad-wide: 0.375rem 1rem 0.375rem var(--strip-pad-start-wide);
+  --strip-ink-shift-wide: calc(var(--strip-border) + var(--strip-pad-start-wide));
   --strip-top-wide: 1.75rem;
   --strip-border: 2px;
   --strip-radius: 1rem;

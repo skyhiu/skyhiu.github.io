@@ -11,7 +11,6 @@ interface HopWord {
 interface HopTextProps {
   words: readonly HopWord[];
   wordClassName?: string;
-  playsIntro?: boolean;
 }
 
 const nonBreakingSpace = "\u00a0";
@@ -26,16 +25,12 @@ function firstLetterIndexes(words: readonly HopWord[]): number[] {
   );
 }
 
-export function HopText({ words, wordClassName, playsIntro = false }: HopTextProps) {
+export function HopText({ words, wordClassName }: HopTextProps) {
   const startIndexes = firstLetterIndexes(words);
   return (
     <>
       <span className="visually-hidden">{words.map((word) => word.text).join(" ")}</span>
-      <span
-        aria-hidden="true"
-        className={classNames(styles.letters, playsIntro && styles.intro)}
-        data-toy-group=""
-      >
+      <span aria-hidden="true" className={styles.letters} data-toy-group="">
         {words.map((word, wordIndex) => (
           <Fragment key={`${wordIndex}-${word.text}`}>
             {wordIndex > 0 && " "}

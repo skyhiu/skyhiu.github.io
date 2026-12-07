@@ -57,7 +57,7 @@
   }
 }
 
-@media (min-width: 60rem) {
+@media (min-width: 37.5rem) and (min-height: 40rem), (min-width: 60rem) {
   .link {
     min-height: var(--cta-height-wide);
     padding-inline: var(--cta-pad-wide);

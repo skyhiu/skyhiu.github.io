@@ -14,7 +14,7 @@
     "contact": "Contact"
   },
   "hero": {
-    "greeting": ["Welcome", "Aboard!"],
+    "greeting": "Hi there!",
     "introLead": "I’m",
     "titleLead": "A",
     "titleKey": "Software Engineer",
